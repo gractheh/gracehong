@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/img/hero-michigan.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
     <a href="#pushbar">Push-bar</a>
     <a href="#research">Research</a>
     <a href="#leadership">Leadership</a>
-    <a class="nav-cta" href="resume.pdf">Resume</a>
+    <a class="nav-cta tick" href="resume.pdf">Resume</a>
   </nav>
 
   <div class="bento">
@@ -62,8 +62,8 @@
 <section class="sec" id="pedalbox" aria-labelledby="pedalbox-h">
   <div class="wrap">
     <div class="head">
-      <h2 id="pedalbox-h">2027 FSAE pedalbox</h2>
-      <p class="sub">Brown Formula Racing, 2026–27. Sole lead for design, FEA, manufacturing, and testing.</p>
+      <p class="idx"><span>01</span>Brown Formula Racing, 2026–27</p>
+      <div class="head-row"><h2 id="pedalbox-h">Pedalbox</h2><p class="sub">Sole lead for the design, FEA, manufacturing, and testing of the 2027 FSAE brake and throttle pedals.</p></div>
     </div>
 
     <dl class="stats">
@@ -75,6 +75,7 @@
 
     <div class="rev" data-rev>
       <figure class="rev-view">
+        <span class="wm" aria-hidden="true" data-wm>v1.4</span>
         <div class="annot" data-annot="pedalbox">
           <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp?v=2" alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" width="737" height="758">
           <svg class="annot-svg" viewBox="0 0 737 758" aria-hidden="true"></svg>
@@ -135,8 +136,8 @@
 <section class="sec" id="pushbar" aria-labelledby="pushbar-h">
   <div class="wrap">
     <div class="head">
-      <h2 id="pushbar-h">Push-bar and jack</h2>
-      <p class="sub">Brown Formula Racing chassis, 2025–26. Designed, machined, and welded it myself.</p>
+      <p class="idx"><span>02</span>Brown Formula Racing chassis, 2025–26</p>
+      <div class="head-row"><h2 id="pushbar-h">Push-bar</h2><p class="sub">A push-bar that doubles as a jack. Designed, machined, and welded it myself.</p></div>
     </div>
     <div class="split">
       <figure class="lead-photo"><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-on-car.jpg" alt="Green push-bar resting on the back of the car" width="1400" height="1867" loading="lazy"></button></figure>
@@ -154,6 +155,7 @@
       </div>
     </div>
     <figure class="annot-panel">
+      <span class="wm" aria-hidden="true">Push-bar</span>
       <div class="annot" data-annot="pushbar" style="aspect-ratio: 1100 / 496">
         <img src="assets/img/cad-pushbar-cad.webp" alt="Push-bar CAD: long steel bar with a T-handle, two wheels, and a half-pipe jacking contact" width="1100" height="496" loading="lazy">
         <svg class="annot-svg" viewBox="0 0 1100 496" aria-hidden="true"></svg>
@@ -172,12 +174,12 @@
 <!-- RESEARCH -->
 <section class="sec" id="research" aria-labelledby="research-h">
   <div class="wrap">
+    <div class="head">
+      <p class="idx"><span>03</span>University of Washington, Summer 2026</p>
+      <div class="head-row"><h2 id="research-h">Plasma research</h2><p class="sub">Quest lead for the Plasma Group at the Sensors, Energy, and Automation Lab (SEAL).</p></div>
+    </div>
     <div class="split even">
       <div>
-        <div class="head">
-          <h2 id="research-h">Plasma research</h2>
-          <p class="sub">Sensors, Energy, and Automation Lab (SEAL), University of Washington. Summer 2026.</p>
-        </div>
         <ul class="ticks">
           <li>Quest lead for the Plasma Group: project scope and white papers</li>
           <li>Built a dielectric barrier discharge (DBD) power supply for the lab</li>
@@ -193,7 +195,10 @@
 <!-- LEADERSHIP -->
 <section class="sec" id="leadership" aria-labelledby="leadership-h">
   <div class="wrap">
-    <div class="head"><h2 id="leadership-h">Leadership and teaching</h2></div>
+    <div class="head">
+      <p class="idx"><span>04</span>Brown Formula Racing, Brown University, Olympia Aerospace Club</p>
+      <div class="head-row"><h2 id="leadership-h">Leadership</h2><p class="sub">Running new-member projects, teaching in Brown’s intro engineering course, and building a 170-member STEM club.</p></div>
+    </div>
     <div class="roles">
       <article><h3>New member lead</h3><p class="when">Brown Formula Racing, 2026–27</p><p>Run the push-bar and pedal projects for 20+ new members, with weekly CAD, machining, and welding sessions.</p></article>
       <article><h3>Undergraduate TA, ENGN 30</h3><p class="when">Brown University, Aug 2026 – present</p><p>Brown Design Workshop TA, plus SolidWorks and MATLAB instruction as CAD/MATLAB TA.</p></article>
@@ -209,15 +214,18 @@
 
 <!-- MORE -->
 <section class="sec more" aria-label="Skills and awards">
+  <div class="wrap">
+    <p class="idx"><span>05</span>Skills and awards</p>
+  </div>
   <div class="wrap cols">
     <div>
-      <h2>Skills</h2>
+      <h3>Skills</h3>
       <p><b>Software</b> SolidWorks, ANSYS Mechanical, COMSOL Multiphysics, MATLAB, Python</p>
       <p><b>Shop</b> Manual mill and lathe, Tormach CNC (G-code), TIG welding, 3D printing</p>
       <p><b>Rocketry</b> Brown Rocketry nosecone team: full nosecone in SolidWorks for the Spaceport America Cup rocket</p>
     </div>
     <div>
-      <h2>Awards</h2>
+      <h3>Awards</h3>
       <ul class="awards">
         <li><span>2025</span>Daughters of the Cincinnati Scholarship</li>
         <li><span>2024</span>NASA Artemis ROADS II Challenge, National Champion</li>
@@ -234,10 +242,11 @@
   <div class="wrap foot-in">
     <h2>Looking for a Summer 2027 engineering internship.</h2>
     <div class="foot-links">
-      <a class="btn mail" href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a>
-      <a class="btn ghost" href="resume.pdf">Resume (PDF)</a>
+      <a class="btn tick mail" href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a>
+      <a class="btn tick" href="resume.pdf">Resume (PDF)</a>
     </div>
   </div>
+  <div class="wordmark" aria-hidden="true">GRACE HONG</div>
 </footer>
 
 <dialog class="lightbox" data-lightbox aria-label="Enlarged image">
@@ -303,11 +312,13 @@
       const lead = el('polyline', { class: 'lead' }, g);
       const lead2 = c.p2 ? el('polyline', { class: 'lead' }, g) : null;
       const shelf = el('line', { class: 'shelf' }, g);
-      [c.p, c.p2].filter(Boolean).forEach(pt => {
-        el('circle', { class: 'halo', cx: pt[0], cy: pt[1], r: 10 }, g);
-        el('circle', { class: 'dot', cx: pt[0], cy: pt[1], r: 5 }, g);
+      [c.p, c.p2].filter(Boolean).forEach((pt, j) => {
+        const mk = el('g', { class: 'mk', 'data-x': pt[0], 'data-y': pt[1] }, g);
+        el('rect', { class: 'halo', x: -7, y: -7, width: 14, height: 14 }, mk);
+        el('rect', { class: 'box', x: -7, y: -7, width: 14, height: 14 }, mk);
+        el('path', { class: 'plus', d: 'M-3.6 0H3.6M0 -3.6V3.6' }, mk);
+        const num = el('text', { class: 'num', x: 0, y: 0.5 }, mk); num.textContent = String(i + 1);
       });
-      const num = el('text', { class: 'num', x: c.p[0], y: c.p[1] + 0.5 }, g); num.textContent = String(i + 1);
       const txt = el('text', { class: 'lbl', x: c.l[0], y: c.l[1] }, g); txt.textContent = c.t;
       const hit = el('rect', { class: 'hit' }, g);
       g._parts = { lead, lead2, shelf, txt, hit, c };
@@ -339,10 +350,10 @@
       const compact = box.clientWidth < cfg.compactBelow;
       box.classList.toggle('compact', compact);
       svg.style.setProperty('--lbl', (14.5 * k) + 'px');
-      svg.style.setProperty('--num', (12 * k) + 'px');
       svg.style.setProperty('--sw', (1.2) + 'px');
-      svg.querySelectorAll('.dot').forEach(d => d.setAttribute('r', (compact ? 11 : 5) * k));
-      svg.querySelectorAll('.halo').forEach(d => d.setAttribute('r', 10 * k));
+      const m = (compact ? 1.7 : 1) * k;
+      svg.querySelectorAll('.mk').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${m})`));
+      svg.style.setProperty('--num', (12 / (compact ? 1.7 : 1)) + 'px');
       layout();
     };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
@@ -365,6 +376,7 @@
       img.src = b.dataset.src; img.alt = b.dataset.alt;
       img.width = +b.dataset.w; img.height = +b.dataset.h;
       setAnnotations(b.dataset.src.includes('v1-4'));
+      const wm = rev.querySelector('[data-wm]'); if (wm) wm.textContent = b.querySelector('.v').textContent;
       const r = img.getBoundingClientRect();
       if (r.bottom < 80 || r.top > innerHeight) img.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }));
