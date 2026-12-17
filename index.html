@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/img/hero-michigan.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,8 @@
     </a>
 
     <a class="tile t-a" href="#pedalbox">
-      <img src="assets/img/proto-linkage.jpg" alt="3D-printed throttle pedal prototype" width="507" height="727">
-      <span class="tag">Throttle prototype</span>
+      <img src="assets/img/sidewalls-crop.jpg" alt="Black anodized pedalbox side wall pinned to a machined rail with quick-release pins" width="1100" height="884">
+      <span class="tag">Pedalbox side walls</span>
     </a>
     <a class="tile t-b" href="#leadership">
       <img src="assets/img/spacer.jpg" alt="Grace in shop coveralls holding a machined spacer" width="574" height="465">
@@ -75,9 +75,12 @@
 
     <div class="rev" data-rev>
       <figure class="rev-view">
-        <button class="zoom" type="button" data-zoom aria-label="Enlarge render">
-          <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp" alt="Pedalbox v1.4 CAD" width="737" height="758">
-        </button>
+        <div class="annot" data-annot>
+          <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp" alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" width="737" height="758">
+          <svg class="annot-svg" viewBox="0 0 737 758" aria-hidden="true"></svg>
+          <div class="tip" role="tooltip" id="annot-tip" hidden><b></b><span></span></div>
+        </div>
+        <figcaption class="annot-hint" data-annot-hint>Hover or tap a label for details.</figcaption>
       </figure>
       <ol class="rev-list">
         <li><button type="button" aria-pressed="false" data-src="assets/img/cad-pedalbox-v1-1.webp" data-w="659" data-h="711" data-alt="Pedalbox v1.1 CAD">
@@ -117,11 +120,12 @@
 
     <div class="strip">
       <h3>Build</h3>
-      <p>Full-scale printed prototype first, then metal. Rails in 6061-T6 on the manual mill, side plates from SendCutSend, pedals on the Tormach.</p>
-      <div class="row r-3 build">
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/proto-throttle.jpg" alt="Full-scale 3D-printed throttle pedal prototype" width="507" height="727" loading="lazy"></button><figcaption>1:1 printed throttle</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/proto-linkage.jpg" alt="Printed side plate, linkage, and spacers" width="507" height="727" loading="lazy"></button><figcaption>Linkage and spacers</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/first-rail.jpg" alt="First aluminum rail in progress" width="507" height="727" loading="lazy"></button><figcaption>First 6061-T6 rail</figcaption></figure>
+      <p>Both 6061-T6 rails are machined on the manual mill, with countersunk floor-bolt holes so the bolts go in with an impact. The black anodized side walls are in. Here both sit on one rail with the quick-release pins, as a fit check.</p>
+      <div class="row r-build">
+        <figure class="b-wide"><button class="zoom" type="button" data-zoom><img src="assets/img/sidewalls-fit.jpg" alt="Black anodized brake and throttle side walls pinned to one aluminum rail with quick-release pins" width="788" height="1400" loading="lazy"></button><figcaption>Side walls on one rail, fit check</figcaption></figure>
+        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/rails-pair.jpg" alt="Both machined aluminum rails held side by side" width="1050" height="1400" loading="lazy"></button><figcaption>Both rails, finished</figcaption></figure>
+        <figure><div class="vid"><video src="assets/img/rail-socket.mp4" poster="assets/img/rail-socket-poster.jpg" muted loop playsinline preload="none" aria-label="Socket fitting through the countersunk hole onto a floor bolt"></video></div><figcaption>Socket clears the countersink</figcaption></figure>
+        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/proto-throttle.jpg" alt="Full-scale 3D-printed throttle pedal prototype" width="507" height="727" loading="lazy"></button><figcaption>1:1 printed throttle prototype</figcaption></figure>
       </div>
     </div>
   </div>
@@ -236,6 +240,96 @@
 
 <script>
 {
+  /* ---- Pedalbox v1.4 callouts: p = part point, l = label baseline start (render px, 737x758) ---- */
+  const CALLOUTS = [
+    { t: 'Fluid reservoirs', p: [112, 160], l: [18, 58], d: 'Brake fluid reservoirs for the two master cylinders.' },
+    { t: 'Brake pedal', p: [226, 238], l: [252, 176], d: 'Checked in ANSYS at the FSAE 2000 N pedal load, minimum safety factor 1.85. Pedal ratio 5.13:1 at CDR.' },
+    { t: 'Master cylinders', p: [66, 448], l: [8, 336], d: 'Dual master cylinders on a balance bar, mounted vertically to set the brake ratio and clear the packaging.' },
+    { t: 'Quick-release pins', p: [112, 566], l: [14, 652], d: 'Side quick-release pins lock each carrier to its rail: 11.8 in of adjustment, about 30 s per driver change. They replaced a spring plunger just before design freeze.' },
+    { t: 'Carbon fiber heel cup', p: [296, 556], l: [338, 604], d: 'Carbon fiber heel cup that locates the driver\u2019s heel on the brake side.' },
+    { t: '6061-T6 rail', p: [468, 708], l: [522, 736], d: 'Machined in-house on the manual mill. Floor-bolt holes are countersunk so the bolts can be run in with an impact.' },
+    { t: 'Throttle pedal', p: [414, 112], l: [474, 64], d: 'Analyzed at 1250 N: minimum safety factor 1.41, 2.56 mm max deflection.' },
+    { t: 'Pocketed side walls', p: [268, 330], l: [474, 246], d: '7075-T6 side walls, pocketed using FEA results. Cut by SendCutSend and black anodized.' },
+    { t: 'Torsion springs', p: [318, 386], l: [474, 290], d: 'Torsion springs packaged inside the assembly return the throttle pedal and set pedal feel.' }
+  ];
+  const NS = 'http://www.w3.org/2000/svg';
+  const annot = document.querySelector('[data-annot]');
+  const svg = annot && annot.querySelector('.annot-svg');
+  const tip = annot && annot.querySelector('.tip');
+  const hint = document.querySelector('[data-annot-hint]');
+  const groups = [];
+  let pinned = null;
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function showTip(i) {
+    const c = CALLOUTS[i];
+    tip.querySelector('b').textContent = c.t;
+    tip.querySelector('span').textContent = c.d;
+    const x = c.p[0] / 737, y = c.p[1] / 758;
+    tip.style.left = (x * 100) + '%';
+    tip.style.top = (y * 100) + '%';
+    tip.classList.toggle('below', y < 0.32);
+    tip.classList.toggle('right', x < 0.25);
+    tip.classList.toggle('left', x > 0.72);
+    tip.hidden = false;
+    groups.forEach((g, j) => g.classList.toggle('on', j === i));
+  }
+  function hideTip() {
+    if (pinned !== null) return;
+    tip.hidden = true;
+    groups.forEach(g => g.classList.remove('on'));
+  }
+  if (svg) {
+    CALLOUTS.forEach((c, i) => {
+      const g = el('g', { class: 'co', tabindex: '0', role: 'button', 'aria-label': c.t + ': ' + c.d }, svg);
+      const lead = el('polyline', { class: 'lead' }, g);
+      const shelf = el('line', { class: 'shelf' }, g);
+      el('circle', { class: 'halo', cx: c.p[0], cy: c.p[1], r: 11 }, g);
+      el('circle', { class: 'dot', cx: c.p[0], cy: c.p[1], r: 5.5 }, g);
+      const num = el('text', { class: 'num', x: c.p[0], y: c.p[1] + 0.5 }, g); num.textContent = String(i + 1);
+      const txt = el('text', { class: 'lbl', x: c.l[0], y: c.l[1] }, g); txt.textContent = c.t;
+      const hit = el('rect', { class: 'hit' }, g);
+      g._parts = { lead, shelf, txt, hit, c };
+      g.addEventListener('mouseenter', () => showTip(i));
+      g.addEventListener('mouseleave', hideTip);
+      g.addEventListener('focus', () => showTip(i));
+      g.addEventListener('blur', () => { pinned = null; hideTip(); });
+      g.addEventListener('click', e => { e.stopPropagation(); pinned = pinned === i ? null : i; pinned === null ? (tip.hidden = true, groups.forEach(x => x.classList.remove('on'))) : showTip(i); });
+      g.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; tip.hidden = true; g.blur(); } });
+      groups.push(g);
+    });
+    document.addEventListener('click', () => { if (pinned !== null) { pinned = null; tip.hidden = true; groups.forEach(x => x.classList.remove('on')); } });
+    // Leaders: from the part to the nearer end of a shelf under the label (measured after fonts load).
+    const layout = () => {
+      groups.forEach(g => {
+        const { lead, shelf, txt, hit, c } = g._parts;
+        const bb = txt.getBBox();
+        const y = c.l[1] + 6, x0 = bb.x - 3, x1 = bb.x + bb.width + 3;
+        shelf.setAttribute('x1', x0); shelf.setAttribute('x2', x1);
+        shelf.setAttribute('y1', y); shelf.setAttribute('y2', y);
+        const end = Math.abs(c.p[0] - x0) <= Math.abs(c.p[0] - x1) ? x0 : x1;
+        lead.setAttribute('points', `${c.p[0]},${c.p[1]} ${end},${y}`);
+        hit.setAttribute('x', bb.x - 6); hit.setAttribute('y', bb.y - 6);
+        hit.setAttribute('width', bb.width + 12); hit.setAttribute('height', bb.height + 14);
+      });
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+    const ro = new ResizeObserver(() => annot.classList.toggle('compact', annot.clientWidth < 460));
+    ro.observe(annot);
+  }
+  function setAnnotations(on) {
+    if (!annot) return;
+    annot.classList.toggle('off', !on);
+    if (hint) hint.hidden = !on;
+    if (!on) { pinned = null; tip.hidden = true; }
+  }
+
+  /* ---- Revision viewer ---- */
   const rev = document.querySelector('[data-rev]');
   if (rev) {
     const img = rev.querySelector('[data-rev-img]');
@@ -244,10 +338,24 @@
       btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       img.src = b.dataset.src; img.alt = b.dataset.alt;
       img.width = +b.dataset.w; img.height = +b.dataset.h;
+      annot.style.aspectRatio = b.dataset.w + ' / ' + b.dataset.h;
+      setAnnotations(b.dataset.src.includes('v1-4'));
       const r = img.getBoundingClientRect();
       if (r.bottom < 80 || r.top > innerHeight) img.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }));
   }
+
+  /* ---- Video: plays while on screen; with reduced motion it waits for the viewer ---- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.vid video').forEach(v => {
+    if (reduce) { v.controls = true; return; }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); } else v.pause();
+    }), { threshold: 0.4 });
+    io.observe(v);
+  });
+
+  /* ---- Lightbox ---- */
   const lb = document.querySelector('[data-lightbox]');
   const lbImg = lb.querySelector('[data-lb-img]');
   document.querySelectorAll('[data-zoom]').forEach(z => z.addEventListener('click', () => {
