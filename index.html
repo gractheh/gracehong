@@ -4,235 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grace Hong, Mechanical Engineering</title>
-<meta name="description" content="Grace Hong, mechanical engineering student at Brown University and Pedalbox Lead at Brown Formula Racing. Design, simulation, machining, and testing.">
+<meta name="description" content="Grace Hong, mechanical engineering student at Brown University and Pedalbox Lead at Brown Formula Racing.">
 <meta property="og:title" content="Grace Hong, Mechanical Engineering">
-<meta property="og:description" content="Pedalbox Lead at Brown Formula Racing. I design, simulate, machine, and test my own parts.">
+<meta property="og:description" content="Pedalbox Lead at Brown Formula Racing. Mechanical engineering at Brown University.">
 <meta property="og:image" content="assets/img/hero-michigan.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <img class="hero-photo" src="assets/img/hero-michigan.jpg" alt="Grace sitting in the Brown Formula Racing car number 20 at Michigan International Speedway" width="2000" height="1331">
-  <nav class="topnav" aria-label="Sections">
+<header class="top">
+  <nav class="nav" aria-label="Sections">
     <a href="#pedalbox">Pedalbox</a>
     <a href="#pushbar">Push-bar</a>
     <a href="#research">Research</a>
-    <a href="#teaching">Teaching</a>
-    <a href="#contact">Contact</a>
+    <a href="#leadership">Leadership</a>
+    <a class="nav-cta" href="resume.pdf">Resume</a>
   </nav>
-  <div class="hero-text">
-    <h1>Grace Hong</h1>
-    <p class="hero-lede">I design, simulate, machine, and test my own parts. Right now that's the pedalbox for Brown Formula Racing.</p>
+
+  <div class="bento">
+    <a class="tile t-car" href="#pushbar">
+      <img src="assets/img/hero-michigan.jpg" alt="Grace in the Brown Formula Racing car at Michigan International Speedway" width="2000" height="1331">
+      <span class="tag">FSAE Michigan, 2026</span>
+    </a>
+
+    <div class="tile t-name">
+      <h1>Grace<br>Hong</h1>
+      <p class="who">Mechanical Engineering, Brown University ’29<br>Pedalbox Lead, Brown Formula Racing</p>
+      <p class="links"><a href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a><a href="resume.pdf">Resume (PDF)</a></p>
+    </div>
+
+    <a class="tile t-cad" href="#pedalbox">
+      <img src="assets/img/cad-pedalbox-v1-4.webp" alt="2027 pedalbox CAD, brake and throttle assemblies" width="737" height="758">
+      <span class="tag">2027 pedalbox, v1.4</span>
+    </a>
+
+    <a class="tile t-a" href="#pedalbox">
+      <img src="assets/img/proto-linkage.jpg" alt="3D-printed throttle pedal prototype" width="507" height="727">
+      <span class="tag">Throttle prototype</span>
+    </a>
+    <a class="tile t-b" href="#leadership">
+      <img src="assets/img/spacer.jpg" alt="Grace in shop coveralls holding a machined spacer" width="574" height="465">
+      <span class="tag">Machine shop</span>
+    </a>
+    <a class="tile t-c" href="#pushbar">
+      <img src="assets/img/pushbar-competition.jpg" alt="Push-bar on the car in the paddock" width="646" height="594">
+      <span class="tag">Push-bar</span>
+    </a>
   </div>
-  <dl class="titleblock" aria-label="At a glance">
-    <div><dt>Studying</dt><dd>Sc.B. Mechanical Engineering, Brown University</dd></div>
-    <div><dt>Graduating</dt><dd>May 2029</dd></div>
-    <div><dt>Current role</dt><dd>Pedalbox Lead, Brown Formula Racing</dd></div>
-    <div class="tb-wide"><dt>Looking for</dt><dd>Summer 2027 engineering internship. Aerospace, defense, structures, mechanical design.</dd></div>
-    <div class="tb-wide"><dt>Contact</dt><dd><a href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a></dd></div>
-  </dl>
 </header>
 
 <main id="main">
 
 <!-- PEDALBOX -->
-<section class="project" id="pedalbox" aria-labelledby="pedalbox-h">
+<section class="sec" id="pedalbox" aria-labelledby="pedalbox-h">
   <div class="wrap">
-    <header class="project-head">
+    <div class="head">
       <h2 id="pedalbox-h">2027 FSAE pedalbox</h2>
-      <p class="project-sub">Brown Formula Racing, 2026–27 season. I own the full assembly: design, validation, and manufacturing.</p>
-    </header>
-
-    <div class="spec-strip" role="list">
-      <div role="listitem"><b>2.44 kg</b><span>total mass, about 2% over last year’s with driver adjustment added</span></div>
-      <div role="listitem"><b>11.8 in</b><span>of driver adjustment travel</span></div>
-      <div role="listitem"><b>~30 s</b><span>to change the pedal position between drivers</span></div>
-      <div role="listitem"><b>FOS 1.85</b><span>minimum on the brake side at the 2000 N rules load</span></div>
+      <p class="sub">Brown Formula Racing, 2026–27. Sole lead for design, FEA, manufacturing, and testing.</p>
     </div>
+
+    <dl class="stats">
+      <div><dt>Total mass</dt><dd>2.44 kg</dd></div>
+      <div><dt>Driver adjustment</dt><dd>11.8 in</dd></div>
+      <div><dt>Driver change</dt><dd>~30 s</dd></div>
+      <div><dt>Min. FOS, brake at 2000 N</dt><dd>1.85</dd></div>
+    </dl>
 
     <div class="rev" data-rev>
       <figure class="rev-view">
-        <button class="zoom" type="button" data-zoom aria-label="Enlarge pedalbox render">
-          <img data-rev-img src="assets/img/pedalbox-v1-4.jpg" alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" width="740" height="758">
+        <button class="zoom" type="button" data-zoom aria-label="Enlarge render">
+          <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp" alt="Pedalbox v1.4 CAD" width="737" height="758">
         </button>
-        <figcaption data-rev-cap>v1.4, design freeze. Brake (left) and throttle (right) assemblies.</figcaption>
       </figure>
+      <ol class="rev-list">
+        <li><button type="button" aria-pressed="false" data-src="assets/img/cad-pedalbox-v1-1.webp" data-w="659" data-h="711" data-alt="Pedalbox v1.1 CAD">
+          <span class="v">v1.1</span><span class="s">Preliminary design review</span>
+          <span class="n">Delrin-lined carriers and a threaded spring plunger, aimed at the fragile rails and sticky pin of the last two pedalboxes. 5.22:1 brake ratio.</span></button></li>
+        <li><button type="button" aria-pressed="false" data-src="assets/img/cad-pedalbox-v1-2.webp" data-w="820" data-h="733" data-alt="Pedalbox v1.2 CAD">
+          <span class="v">v1.2</span><span class="s">Critical design review</span>
+          <span class="n">Wider rails against side play, a single CNC clevis-stiffener, double plungers, torsion-spring throttle return, vertical master cylinders.</span></button></li>
+        <li><button type="button" aria-pressed="false" data-src="assets/img/cad-pedalbox-v1-3.webp" data-w="734" data-h="740" data-alt="Pedalbox v1.3 CAD at full pedal travel">
+          <span class="v">v1.3</span><span class="s">Late redesign</span>
+          <span class="n">Swapped the spring plunger for quick-release pins on the side of the rails just before freeze. CAD, FEA, and testing redone in 5 days.</span></button></li>
+        <li><button type="button" aria-pressed="true" data-src="assets/img/cad-pedalbox-v1-4.webp" data-w="737" data-h="758" data-alt="Pedalbox v1.4 CAD">
+          <span class="v">v1.4</span><span class="s">Design freeze</span>
+          <span class="n">FEA-pocketed 7075-T6 side plates, dual master cylinders on a balance bar, bronze-sleeved pivots, carbon fiber heel cup.</span></button></li>
+      </ol>
+    </div>
 
-      <div class="rev-table">
-        <p class="rev-intro">Four revisions between the preliminary design review and design freeze. Select one to see it.</p>
-        <ol class="rev-list">
-          <li>
-            <button type="button" aria-pressed="false" data-src="assets/img/pedalbox-v1-1.jpg" data-w="715" data-h="720" data-alt="Pedalbox v1.1 CAD with threaded spring plungers on rails" data-cap="v1.1, preliminary design review.">
-              <span class="rev-id">v1.1</span>
-              <span class="rev-stage">Preliminary design review</span>
-              <span class="rev-note">Goal: drivability, reliability, simplicity. The last two pedalboxes had fragile rails, a sticky adjustment pin, and failed welds. First answer: Delrin-lined carriers, a threaded spring plunger to lock position, and a 5.22:1 brake pedal ratio.</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" aria-pressed="false" data-src="assets/img/pedalbox-v1-2.jpg" data-w="871" data-h="752" data-alt="Pedalbox v1.2 CAD with wide linear rails and vertical master cylinders" data-cap="v1.2, critical design review.">
-              <span class="rev-id">v1.2</span>
-              <span class="rev-stage">Critical design review</span>
-              <span class="rev-note">Wider double-slot rails to cut side-to-side play. One CNC clevis-stiffener replaced a bolted joint. Double plungers, torsion-spring throttle return, vertical master cylinders. 5.13:1 brake ratio, 75 parts.</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" aria-pressed="false" data-src="assets/img/pedalbox-v1-3.jpg" data-w="855" data-h="746" data-alt="Pedalbox v1.3 CAD shown at full pedal travel, with quick-release pins on the side of the carriers" data-cap="v1.3, checking full pedal travel.">
-              <span class="rev-id">v1.3</span>
-              <span class="rev-stage">The late change</span>
-              <span class="rev-note">Days before freeze I replaced the top-down spring plunger with quick-release pins on the side of the rails. Five long days in CAD, ANSYS, and testing instead of freezing a design I didn’t trust.</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" aria-pressed="true" data-src="assets/img/pedalbox-v1-4.jpg" data-w="740" data-h="758" data-alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" data-cap="v1.4, design freeze. Brake (left) and throttle (right) assemblies.">
-              <span class="rev-id">v1.4</span>
-              <span class="rev-stage">Design freeze</span>
-              <span class="rev-note">Side plates pocketed using FEA results, dual master cylinders on a balance bar, bronze-sleeved pivots, carbon fiber heel cup. 2.44 kg total.</span>
-            </button>
-          </li>
-        </ol>
+    <div class="strip">
+      <h3>Analysis</h3>
+      <p>ANSYS static structural at FSAE rules loads. Throttle: 1250 N, min. FOS 1.41, 2.56 mm max deflection.</p>
+      <div class="row r-fea">
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-von-mises.jpg" alt="Throttle von Mises stress plot" width="791" height="613" loading="lazy"></button><figcaption>Von Mises stress</figcaption></figure>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-deformation.jpg" alt="Throttle total deformation plot" width="842" height="631" loading="lazy"></button><figcaption>Total deformation</figcaption></figure>
+        <figure class="wide"><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-fos.jpg" alt="Throttle factor of safety plot" width="1496" height="629" loading="lazy"></button><figcaption>Factor of safety</figcaption></figure>
       </div>
     </div>
 
-    <div class="block">
-      <h3>Structural validation</h3>
-      <p class="block-text">ANSYS static structural on the full assembly. I analyzed brake and throttle separately at FSAE load cases: 2000 N on the brake, 1250 N on the throttle. Brake minimum FOS is 1.85. Throttle minimum FOS is 1.41 with 2.56 mm max deflection. The results drove where I pocketed the side plates and what the inside spacers are made of.</p>
-      <div class="gallery g-fea">
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/fea-von-mises.jpg" alt="ANSYS von Mises stress plot of the throttle assembly" width="791" height="613" loading="lazy"></button><figcaption>Throttle, von Mises stress</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/fea-deformation.jpg" alt="ANSYS total deformation plot of the throttle assembly" width="842" height="631" loading="lazy"></button><figcaption>Throttle, total deformation (2.56 mm max)</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/fea-fos.jpg" alt="ANSYS safety factor plot of the throttle assembly, minimum 1.41" width="1496" height="629" loading="lazy"></button><figcaption>Throttle, factor of safety (min. 1.41)</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="block">
+    <div class="strip">
       <h3>Mechanism</h3>
-      <div class="gallery g-4">
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/brake-clevis.jpg" alt="Brake clevis between two master cylinders, with a quick-release pin" width="857" height="637" loading="lazy"></button><figcaption>Brake clevis and quick-release pin</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/throttle-linkage.jpg" alt="Throttle pedal linkage and pivot with bronze sleeve bearing" width="925" height="719" loading="lazy"></button><figcaption>Throttle linkage and pivot</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/side-plate.jpg" alt="Pocketed side plate CAD" width="952" height="450" loading="lazy"></button><figcaption>Pocketed 7075-T6 side plate</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pedalbox-in-car.jpg" alt="Pedalbox packaged inside the 2027 chassis CAD" width="776" height="741" loading="lazy"></button><figcaption>Packaged in the 2027 chassis</figcaption></figure>
+      <div class="row r-4">
+        <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-brake-clevis.webp" alt="Brake clevis with quick-release pin" width="836" height="618" loading="lazy"></button><figcaption>Brake clevis, quick-release pin</figcaption></figure>
+        <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-throttle-linkage.webp" alt="Throttle linkage and pivot" width="925" height="680" loading="lazy"></button><figcaption>Throttle linkage and pivot</figcaption></figure>
+        <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-side-plate.webp" alt="Pocketed side plate" width="928" height="423" loading="lazy"></button><figcaption>Pocketed 7075-T6 side plate</figcaption></figure>
+        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pedalbox-in-car.jpg" alt="Pedalbox packaged in the 2027 chassis CAD" width="776" height="741" loading="lazy"></button><figcaption>Packaged in the 2027 chassis</figcaption></figure>
       </div>
     </div>
 
-    <div class="block">
-      <h3>Building it</h3>
-      <p class="block-text">Before cutting metal I printed a full-scale throttle pedal to check fit and assembly. Rails are 6061-T6 on the manual mill, side plates go to SendCutSend, spacers on the manual lathe, pedals on the Tormach. The first rail is underway.</p>
-      <div class="gallery g-3 tall">
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/proto-throttle.jpg" alt="Full-scale 3D-printed throttle pedal prototype in red and blue" width="507" height="727" loading="lazy"></button><figcaption>1:1 printed throttle prototype</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/proto-linkage.jpg" alt="Close-up of printed side plate, linkage, and spacers" width="507" height="727" loading="lazy"></button><figcaption>Side plate, linkage, spacers</figcaption></figure>
-        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/first-rail.jpg" alt="First aluminum rail being machined, held in hand" width="507" height="727" loading="lazy"></button><figcaption>First 6061-T6 rail in progress</figcaption></figure>
+    <div class="strip">
+      <h3>Build</h3>
+      <p>Full-scale printed prototype first, then metal. Rails in 6061-T6 on the manual mill, side plates from SendCutSend, pedals on the Tormach.</p>
+      <div class="row r-3 build">
+        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/proto-throttle.jpg" alt="Full-scale 3D-printed throttle pedal prototype" width="507" height="727" loading="lazy"></button><figcaption>1:1 printed throttle</figcaption></figure>
+        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/proto-linkage.jpg" alt="Printed side plate, linkage, and spacers" width="507" height="727" loading="lazy"></button><figcaption>Linkage and spacers</figcaption></figure>
+        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/first-rail.jpg" alt="First aluminum rail in progress" width="507" height="727" loading="lazy"></button><figcaption>First 6061-T6 rail</figcaption></figure>
       </div>
     </div>
   </div>
 </section>
 
 <!-- PUSH-BAR -->
-<section class="project" id="pushbar" aria-labelledby="pushbar-h">
+<section class="sec" id="pushbar" aria-labelledby="pushbar-h">
   <div class="wrap">
-    <header class="project-head">
-      <h2 id="pushbar-h">Push-bar and jacking mechanism</h2>
-      <p class="project-sub">Brown Formula Racing chassis, 2025–26 season. My first project on the team, start to finish.</p>
-    </header>
-
+    <div class="head">
+      <h2 id="pushbar-h">Push-bar and jack</h2>
+      <p class="sub">Brown Formula Racing chassis, 2025–26. Designed, machined, and welded it myself.</p>
+    </div>
     <div class="split">
-      <figure class="split-photo"><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-on-car.jpg" alt="Green push-bar with tassels resting on the back of the car" width="1400" height="1867" loading="lazy"></button><figcaption>Finished, on the car</figcaption></figure>
-      <div class="split-text">
-        <p>The push-bar moves the car around the paddock. Mine also jacks it. Flip it upside down, hook the half-pipe under the car, and the length of the bar is the lever. One person lifts the rear wheels in about three seconds.</p>
-        <ul class="facts">
-          <li>Designed and simulated in SolidWorks against a 220 kg load</li>
-          <li>Three physical prototypes to get the ergonomics right</li>
-          <li>Machined to ±0.005", coped, and TIG-welded it myself, with a 3D-printed jig to hold the weld angle</li>
-          <li>Zero failures at 2025–26 Michigan FSAE</li>
+      <figure class="lead-photo"><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-on-car.jpg" alt="Green push-bar resting on the back of the car" width="1400" height="1867" loading="lazy"></button></figure>
+      <div>
+        <dl class="stats s-3">
+          <div><dt>Rated load</dt><dd>220 kg</dd></div>
+          <div><dt>Time to jack</dt><dd>3 s</dd></div>
+          <div><dt>Failures at Michigan</dt><dd>0</dd></div>
+        </dl>
+        <p class="body">Flip the bar over, hook the half-pipe under the car, and its length becomes the lever. One person lifts the rear wheels.</p>
+        <ul class="ticks">
+          <li>Three prototypes to get the ergonomics right</li>
+          <li>Machined to ±0.005 in, coped, and TIG-welded on a 3D-printed fixture</li>
         </ul>
-        <img class="pb-cad" src="assets/img/pushbar-cad.jpg" alt="SolidWorks CAD of the push-bar with wheels and half-pipe jacking contact" width="1200" height="543" loading="lazy">
+        <img class="cad-wide" src="assets/img/cad-pushbar-cad.webp" alt="Push-bar CAD with wheels and half-pipe jacking contact" width="1100" height="496" loading="lazy">
       </div>
     </div>
-    <div class="gallery g-4">
-      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-machining.jpg" alt="Half-pipe jacking contact clamped in a Kurt vise on the mill" width="508" height="569" loading="lazy"></button><figcaption>Machining the jacking contact</figcaption></figure>
-      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-jig.jpg" alt="Bent steel tube sitting in a white 3D-printed welding jig" width="1000" height="1776" loading="lazy"></button><figcaption>Printed jig for the weld angle</figcaption></figure>
-      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-tacked.jpg" alt="Half-pipe tack-welded to the steel tube" width="485" height="767" loading="lazy"></button><figcaption>Half-pipe tacked</figcaption></figure>
-      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-competition.jpg" alt="Push-bar attached to the car in the paddock at competition" width="646" height="594" loading="lazy"></button><figcaption>At competition</figcaption></figure>
+    <div class="row r-3 tight">
+      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-machining.jpg" alt="Jacking contact clamped in a vise on the mill" width="508" height="569" loading="lazy"></button><figcaption>Machining the jacking contact</figcaption></figure>
+      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-jig.jpg" alt="Steel tube in a 3D-printed welding fixture" width="1000" height="1776" loading="lazy"></button><figcaption>Printed weld fixture</figcaption></figure>
+      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-tacked.jpg" alt="Half-pipe tack-welded to the tube" width="485" height="767" loading="lazy"></button><figcaption>Half-pipe tacked</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- RESEARCH -->
-<section class="project" id="research" aria-labelledby="research-h">
+<section class="sec" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <header class="project-head">
-      <h2 id="research-h">Plasma research at SEAL</h2>
-      <p class="project-sub">Sensors, Energy, and Automation Laboratory, University of Washington. Summer 2026.</p>
-    </header>
-    <div class="split rev-order">
-      <div class="split-text">
-        <p>I was quest lead for the Plasma Group: I set project scope and wrote the white papers.</p>
-        <ul class="facts">
-          <li>Built a dielectric barrier discharge (DBD) power source for other quests in the lab to use</li>
-          <li>Modeled discharge behavior in COMSOL Multiphysics</li>
-          <li>Designed an ionospheric balloon that works as a sail to hold a stationary position aloft</li>
+    <div class="split even">
+      <div>
+        <div class="head">
+          <h2 id="research-h">Plasma research</h2>
+          <p class="sub">Sensors, Energy, and Automation Lab (SEAL), University of Washington. Summer 2026.</p>
+        </div>
+        <ul class="ticks">
+          <li>Quest lead for the Plasma Group: project scope and white papers</li>
+          <li>Built a dielectric barrier discharge (DBD) power supply for the lab</li>
+          <li>Simulated discharge behavior in COMSOL Multiphysics</li>
+          <li>Designed an ionospheric balloon that sails to hold position aloft</li>
         </ul>
       </div>
-      <figure class="split-photo wide"><button class="zoom" type="button" data-zoom><img src="assets/img/seal-lab.jpg" alt="The SEAL lab in UW's ECE building, with benches, tool chests, and a bandsaw" width="930" height="696" loading="lazy"></button><figcaption>The SEAL lab in the ECE building</figcaption></figure>
+      <figure class="lead-photo wide"><button class="zoom" type="button" data-zoom><img src="assets/img/seal-lab.jpg" alt="The SEAL lab in UW's ECE building" width="930" height="696" loading="lazy"></button></figure>
     </div>
   </div>
 </section>
 
-<!-- TEACHING -->
-<section class="project" id="teaching" aria-labelledby="teaching-h">
+<!-- LEADERSHIP -->
+<section class="sec" id="leadership" aria-labelledby="leadership-h">
   <div class="wrap">
-    <header class="project-head">
-      <h2 id="teaching-h">Teaching and leading</h2>
-      <p class="project-sub">I learned to build things because someone showed me. I try to do the same.</p>
-    </header>
-
+    <div class="head"><h2 id="leadership-h">Leadership and teaching</h2></div>
     <div class="roles">
-      <article class="role">
-        <h3>New member lead, Brown Formula Racing</h3>
-        <p class="role-when">2026–27</p>
-        <p>I run two of the team’s new-member projects, push-bar and pedals, for 20+ people. Weekly meetings, progress checks, and open CAD, machining, and welding hours. I review their work and send it back when it isn’t right yet.</p>
-      </article>
-      <article class="role">
-        <h3>Undergraduate TA, ENGN 30</h3>
-        <p class="role-when">Brown University, Aug 2026 – present</p>
-        <p>Two roles in Brown’s intro engineering course. In the Brown Design Workshop I help students with woodworking, 3D printing, electronics, metalworking, and laser cutting. As CAD/MATLAB TA I teach SolidWorks and MATLAB.</p>
-      </article>
-      <article class="role">
-        <h3>Co-founder and VP, Olympia Aerospace Club</h3>
-        <p class="role-when">Olympia, WA, Oct 2022 – Jun 2025</p>
-        <p>Started it in high school and grew it to 170+ members. Raised $27,000+ in sponsorships, led 10 rocketry teams through design, build, and competition. For three years I also taught weekly aerospace lessons to 70 middle-schoolers at two schools.</p>
-      </article>
+      <article><h3>New member lead</h3><p class="when">Brown Formula Racing, 2026–27</p><p>Run the push-bar and pedal projects for 20+ new members, with weekly CAD, machining, and welding sessions.</p></article>
+      <article><h3>Undergraduate TA, ENGN 30</h3><p class="when">Brown University, Aug 2026 – present</p><p>Brown Design Workshop TA, plus SolidWorks and MATLAB instruction as CAD/MATLAB TA.</p></article>
+      <article><h3>Co-founder and VP</h3><p class="when">Olympia Aerospace Club, 2022–25</p><p>Grew it to 170+ members, raised $27,000+, led 10 rocketry teams, and taught 70 middle schoolers weekly for three years.</p></article>
     </div>
-
-    <div class="gallery g-team">
-      <figure class="span2"><button class="zoom" type="button" data-zoom><img src="assets/img/team-michigan.jpg" alt="Brown Formula Racing team photo with the car at Michigan International Speedway" width="1600" height="1066" loading="lazy"></button><figcaption>Brown Formula Racing at Michigan, 2025–26</figcaption></figure>
-      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/lathe.jpg" alt="Grace and a teammate at the manual lathe" width="557" height="468" loading="lazy"></button><figcaption>Manual lathe in the shop</figcaption></figure>
-      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/spacer.jpg" alt="Grace in shop coveralls holding up a small machined spacer" width="574" height="465" loading="lazy"></button><figcaption>One successful spacer</figcaption></figure>
-      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/rocket-launch.jpg" alt="Model rocket lifting off a field trailing white smoke" width="860" height="579" loading="lazy"></button><figcaption>The aerospace club’s first launch, 2023–24</figcaption></figure>
+    <div class="row r-team">
+      <figure class="big"><button class="zoom" type="button" data-zoom><img src="assets/img/team-michigan.jpg" alt="Brown Formula Racing team photo with the car at Michigan International Speedway" width="1600" height="1066" loading="lazy"></button><figcaption>Brown Formula Racing at Michigan</figcaption></figure>
+      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/lathe.jpg" alt="Grace and a teammate at the manual lathe" width="557" height="468" loading="lazy"></button><figcaption>Lathe training</figcaption></figure>
+      <figure><button class="zoom" type="button" data-zoom><img src="assets/img/rocket-launch.jpg" alt="Model rocket lifting off a field" width="860" height="579" loading="lazy"></button><figcaption>Aerospace club’s first launch</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ALSO + AWARDS -->
-<section class="project closing" aria-labelledby="more-h">
-  <div class="wrap two-col">
+<!-- MORE -->
+<section class="sec more" aria-label="Skills and awards">
+  <div class="wrap cols">
     <div>
-      <h2 id="more-h">Also</h2>
-      <ul class="facts">
-        <li>Brown Rocketry nosecone team: full nosecone CAD in SolidWorks for the Spaceport America Cup rocket</li>
-        <li>Tools: SolidWorks, ANSYS, COMSOL, MATLAB, Python</li>
-        <li>Shop: manual mill and lathe, Tormach CNC and G-code, TIG welding, 3D printing (PLA, TPU), machine shop maintenance</li>
-      </ul>
+      <h2>Skills</h2>
+      <p><b>Software</b> SolidWorks, ANSYS Mechanical, COMSOL Multiphysics, MATLAB, Python</p>
+      <p><b>Shop</b> Manual mill and lathe, Tormach CNC (G-code), TIG welding, 3D printing</p>
+      <p><b>Rocketry</b> Brown Rocketry nosecone team: full nosecone in SolidWorks for the Spaceport America Cup rocket</p>
     </div>
     <div>
       <h2>Awards</h2>
       <ul class="awards">
         <li><span>2025</span>Daughters of the Cincinnati Scholarship</li>
-        <li><span>2024</span>American Rocketry Challenge, Marketing National Champion</li>
         <li><span>2024</span>NASA Artemis ROADS II Challenge, National Champion</li>
+        <li><span>2024</span>American Rocketry Challenge, Marketing National Champion</li>
         <li><span>2024</span>Washington Aerospace Scholar</li>
       </ul>
     </div>
@@ -241,15 +219,13 @@
 
 </main>
 
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <h2>I’m looking for a Summer 2027 engineering internship.</h2>
-    <p>Aerospace and defense first, and anywhere I can own a part from CAD to test.</p>
-    <div class="contact-links">
-      <a class="btn" href="mailto:grace_hong@brown.edu">Email me</a>
-      <a class="btn ghost" href="resume.pdf">Download resume</a>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <h2>Looking for a Summer 2027 engineering internship.</h2>
+    <div class="foot-links">
+      <a class="btn" href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a>
+      <a class="btn ghost" href="resume.pdf">Resume (PDF)</a>
     </div>
-    <p class="fine">Grace Hong, Providence and Olympia</p>
   </div>
 </footer>
 
@@ -259,32 +235,29 @@
 </dialog>
 
 <script>
-(() => {
-  // Revision selector
+{
   const rev = document.querySelector('[data-rev]');
   if (rev) {
     const img = rev.querySelector('[data-rev-img]');
-    const cap = rev.querySelector('[data-rev-cap]');
     const btns = rev.querySelectorAll('.rev-list button');
     btns.forEach(b => b.addEventListener('click', () => {
       btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       img.src = b.dataset.src; img.alt = b.dataset.alt;
       img.width = +b.dataset.w; img.height = +b.dataset.h;
-      cap.textContent = b.dataset.cap;
       const r = img.getBoundingClientRect();
       if (r.bottom < 80 || r.top > innerHeight) img.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }));
   }
-  // Lightbox
   const lb = document.querySelector('[data-lightbox]');
   const lbImg = lb.querySelector('[data-lb-img]');
   document.querySelectorAll('[data-zoom]').forEach(z => z.addEventListener('click', () => {
     const i = z.querySelector('img');
     lbImg.src = i.currentSrc || i.src; lbImg.alt = i.alt;
+    lb.classList.toggle('on-panel', z.classList.contains('panel') || i.src.endsWith('.webp'));
     if (typeof lb.showModal === 'function') lb.showModal();
   }));
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-})();
+}
 </script>
 </body>
 </html>
