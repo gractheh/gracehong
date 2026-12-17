@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/img/hero-michigan.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -75,10 +75,10 @@
 
     <div class="rev" data-rev>
       <figure class="rev-view">
-        <div class="annot" data-annot>
+        <div class="annot" data-annot="pedalbox">
           <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp" alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" width="737" height="758">
           <svg class="annot-svg" viewBox="0 0 737 758" aria-hidden="true"></svg>
-          <div class="tip" role="tooltip" id="annot-tip" hidden><b></b><span></span></div>
+          <div class="tip" role="tooltip" hidden><b></b><span></span></div>
         </div>
         <figcaption class="annot-hint" data-annot-hint>Hover or tap a label for details.</figcaption>
       </figure>
@@ -151,9 +151,16 @@
           <li>Three prototypes to get the ergonomics right</li>
           <li>Machined to ±0.005 in, coped, and TIG-welded on a 3D-printed fixture</li>
         </ul>
-        <img class="cad-wide" src="assets/img/cad-pushbar-cad.webp" alt="Push-bar CAD with wheels and half-pipe jacking contact" width="1100" height="496" loading="lazy">
       </div>
     </div>
+    <figure class="annot-panel">
+      <div class="annot" data-annot="pushbar" style="aspect-ratio: 1100 / 496">
+        <img src="assets/img/cad-pushbar-cad.webp" alt="Push-bar CAD: long steel bar with a T-handle, two wheels, and a half-pipe jacking contact" width="1100" height="496" loading="lazy">
+        <svg class="annot-svg" viewBox="0 0 1100 496" aria-hidden="true"></svg>
+        <div class="tip" role="tooltip" hidden><b></b><span></span></div>
+      </div>
+      <figcaption class="annot-hint">Shown upright. To jack the car, flip it upside down. Hover or tap a label for details.</figcaption>
+    </figure>
     <div class="row r-3 tight">
       <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-machining.jpg" alt="Jacking contact clamped in a vise on the mill" width="508" height="569" loading="lazy"></button><figcaption>Machining the jacking contact</figcaption></figure>
       <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pushbar-jig.jpg" alt="Steel tube in a 3D-printed welding fixture" width="1000" height="1776" loading="lazy"></button><figcaption>Printed weld fixture</figcaption></figure>
@@ -240,96 +247,111 @@
 
 <script>
 {
-  /* ---- Pedalbox v1.4 callouts: p = part point, l = label baseline start (render px, 737x758) ---- */
-  const CALLOUTS = [
-    { t: 'Fluid reservoirs', p: [112, 160], l: [18, 58], d: 'Brake fluid reservoirs for the two master cylinders.' },
-    { t: 'Brake pedal', p: [226, 238], l: [252, 176], d: 'Checked in ANSYS at the FSAE 2000 N pedal load, minimum safety factor 1.85. 5.2:1 pedal ratio.' },
-    { t: 'Master cylinders', p: [66, 448], l: [8, 336], d: 'Dual master cylinders on a balance bar, mounted vertically to set the brake ratio and clear the packaging.' },
-    { t: 'Quick-release pins', p: [112, 566], l: [14, 652], d: 'Side quick-release pins lock each carrier to its rail: 11.8 in of adjustment, about 30 s per driver change. They replaced a spring plunger just before design freeze.' },
-    { t: 'Carbon fiber heel cups', p: [296, 556], p2: [452, 432], l: [338, 604], d: 'Both pedals get carbon fiber heel cups to locate the driver\u2019s heel. The CAD texture doesn\u2019t show it on the throttle side.' },
-    { t: '6061-T6 rail', p: [468, 708], l: [522, 736], d: 'Machined in-house on the manual mill. Floor-bolt holes are countersunk so the bolts can be run in with an impact.' },
-    { t: 'Throttle pedal', p: [414, 112], l: [474, 64], d: 'Analyzed at 1250 N: minimum safety factor 1.41, 2.56 mm max deflection.' },
-    { t: 'Pocketed side walls', p: [268, 330], l: [474, 246], d: '7075-T6 side walls, pocketed using FEA results. Cut by SendCutSend and black anodized.' },
-    { t: 'Torsion springs', p: [318, 386], l: [474, 290], d: 'Torsion springs packaged inside the assembly return the throttle pedal and set pedal feel.' }
-  ];
+  /* ---- Labeled CAD callouts. p = part point(s), l = label baseline start, in render pixels. ---- */
+  const ANNOTS = {
+    pedalbox: { w: 737, h: 758, compactBelow: 460, items: [
+      { t: 'Fluid reservoirs', p: [112, 160], l: [18, 58], d: 'Brake fluid reservoirs for the two master cylinders.' },
+      { t: 'Brake pedal', p: [226, 238], l: [252, 176], d: 'Checked in ANSYS at the FSAE 2000 N pedal load, minimum safety factor 1.85. 5.2:1 pedal ratio.' },
+      { t: 'Master cylinders', p: [66, 448], l: [8, 336], d: 'Dual master cylinders on a balance bar, mounted vertically to set the brake ratio and clear the packaging.' },
+      { t: 'Quick-release pins', p: [112, 566], l: [14, 652], d: 'Side quick-release pins lock each carrier to its rail: 11.8 in of adjustment, about 30 s per driver change. They replaced a spring plunger just before design freeze.' },
+      { t: 'Carbon fiber heel cups', p: [296, 556], p2: [452, 432], l: [338, 604], d: 'Both pedals get carbon fiber heel cups to locate the driver\u2019s heel. The CAD texture doesn\u2019t show it on the throttle side.' },
+      { t: '6061-T6 rail', p: [468, 708], l: [522, 736], d: 'Machined in-house on the manual mill. Floor-bolt holes are countersunk so the bolts can be run in with an impact.' },
+      { t: 'Throttle pedal', p: [414, 112], l: [474, 64], d: 'Analyzed at 1250 N: minimum safety factor 1.41, 2.56 mm max deflection.' },
+      { t: 'Pocketed side walls', p: [268, 330], l: [474, 246], d: '7075-T6 side walls, pocketed using FEA results. Cut by SendCutSend and black anodized.' },
+      { t: 'Torsion springs', p: [318, 386], l: [474, 290], d: 'Torsion springs packaged inside the assembly return the throttle pedal and set pedal feel.' }
+    ]},
+    pushbar: { w: 1100, h: 496, compactBelow: 560, items: [
+      { t: 'Wheels', p: [168, 334], l: [24, 150], d: 'Roll the car around the paddock. With the bar flipped upside down, the wheels let it jack the car up on its rear wheels.' },
+      { t: 'Half-pipe jacking contact', p: [238, 430], l: [330, 470], d: 'Machined half-pipe welded to the jacking bar. It hooks under the car when the push-bar is turned upside down.' },
+      { t: 'Bar length is the lever', p: [560, 190], l: [520, 318], d: 'The bar\u2019s length gives the leverage, so one person can jack the car in about 3 seconds. Designed and simulated in SolidWorks against a 220 kg load.' },
+      { t: 'TIG-welded steel tube', p: [905, 108], l: [380, 58], d: 'Coped and TIG-welded from steel tube, with a 3D-printed fixture holding the weld angle. Three prototypes before the final build.' },
+      { t: 'Tassel holders', p: [1066, 192], l: [850, 330], d: 'Custom 3D-printed tassel holders in the handle ends, a quick rapid-prototyping job.' }
+    ]}
+  };
   const NS = 'http://www.w3.org/2000/svg';
-  const annot = document.querySelector('[data-annot]');
-  const svg = annot && annot.querySelector('.annot-svg');
-  const tip = annot && annot.querySelector('.tip');
-  const hint = document.querySelector('[data-annot-hint]');
-  const groups = [];
-  let pinned = null;
-
   function el(name, attrs, parent) {
     const e = document.createElementNS(NS, name);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(e);
     return e;
   }
-  function showTip(i) {
-    const c = CALLOUTS[i];
-    tip.querySelector('b').textContent = c.t;
-    tip.querySelector('span').textContent = c.d;
-    const x = c.p[0] / 737, y = c.p[1] / 758;
-    tip.style.left = (x * 100) + '%';
-    tip.style.top = (y * 100) + '%';
-    tip.classList.toggle('below', y < 0.32);
-    tip.classList.toggle('right', x < 0.25);
-    tip.classList.toggle('left', x > 0.72);
-    tip.hidden = false;
-    groups.forEach((g, j) => g.classList.toggle('on', j === i));
-  }
-  function hideTip() {
-    if (pinned !== null) return;
-    tip.hidden = true;
-    groups.forEach(g => g.classList.remove('on'));
-  }
-  if (svg) {
-    CALLOUTS.forEach((c, i) => {
+  const annotCtl = {};
+  document.querySelectorAll('[data-annot]').forEach(box => {
+    const cfg = ANNOTS[box.dataset.annot];
+    if (!cfg) return;
+    const svg = box.querySelector('.annot-svg');
+    const tip = box.querySelector('.tip');
+    let k = 1;                                   // render px per screen px; set on resize
+    const groups = [];
+    let pinned = null;
+    const clear = () => { tip.hidden = true; groups.forEach(g => g.classList.remove('on')); };
+    const show = i => {
+      const c = cfg.items[i];
+      tip.querySelector('b').textContent = c.t;
+      tip.querySelector('span').textContent = c.d;
+      const x = c.p[0] / cfg.w, y = c.p[1] / cfg.h;
+      tip.style.left = (x * 100) + '%';
+      tip.style.top = (y * 100) + '%';
+      tip.classList.toggle('below', y < 0.32);
+      tip.classList.toggle('right', x < 0.25);
+      tip.classList.toggle('left', x > 0.72);
+      tip.hidden = false;
+      groups.forEach((g, j) => g.classList.toggle('on', j === i));
+    };
+    cfg.items.forEach((c, i) => {
       const g = el('g', { class: 'co', tabindex: '0', role: 'button', 'aria-label': c.t + ': ' + c.d }, svg);
       const lead = el('polyline', { class: 'lead' }, g);
-      const shelf = el('line', { class: 'shelf' }, g);
       const lead2 = c.p2 ? el('polyline', { class: 'lead' }, g) : null;
-      el('circle', { class: 'halo', cx: c.p[0], cy: c.p[1], r: 11 }, g);
-      el('circle', { class: 'dot', cx: c.p[0], cy: c.p[1], r: 5.5 }, g);
-      if (c.p2) { el('circle', { class: 'halo', cx: c.p2[0], cy: c.p2[1], r: 11 }, g); el('circle', { class: 'dot', cx: c.p2[0], cy: c.p2[1], r: 5.5 }, g); }
+      const shelf = el('line', { class: 'shelf' }, g);
+      [c.p, c.p2].filter(Boolean).forEach(pt => {
+        el('circle', { class: 'halo', cx: pt[0], cy: pt[1], r: 10 }, g);
+        el('circle', { class: 'dot', cx: pt[0], cy: pt[1], r: 5 }, g);
+      });
       const num = el('text', { class: 'num', x: c.p[0], y: c.p[1] + 0.5 }, g); num.textContent = String(i + 1);
       const txt = el('text', { class: 'lbl', x: c.l[0], y: c.l[1] }, g); txt.textContent = c.t;
       const hit = el('rect', { class: 'hit' }, g);
       g._parts = { lead, lead2, shelf, txt, hit, c };
-      g.addEventListener('mouseenter', () => showTip(i));
-      g.addEventListener('mouseleave', hideTip);
-      g.addEventListener('focus', () => showTip(i));
-      g.addEventListener('blur', () => { pinned = null; hideTip(); });
-      g.addEventListener('click', e => { e.stopPropagation(); pinned = pinned === i ? null : i; pinned === null ? (tip.hidden = true, groups.forEach(x => x.classList.remove('on'))) : showTip(i); });
-      g.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; tip.hidden = true; g.blur(); } });
+      g.addEventListener('mouseenter', () => show(i));
+      g.addEventListener('mouseleave', () => { if (pinned === null) clear(); });
+      g.addEventListener('focus', () => show(i));
+      g.addEventListener('blur', () => { pinned = null; clear(); });
+      g.addEventListener('click', e => { e.stopPropagation(); pinned = pinned === i ? null : i; pinned === null ? clear() : show(i); });
+      g.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; clear(); g.blur(); } });
       groups.push(g);
     });
-    document.addEventListener('click', () => { if (pinned !== null) { pinned = null; tip.hidden = true; groups.forEach(x => x.classList.remove('on')); } });
-    // Leaders: from the part to the nearer end of a shelf under the label (measured after fonts load).
-    const layout = () => {
-      groups.forEach(g => {
-        const { lead, lead2, shelf, txt, hit, c } = g._parts;
-        const bb = txt.getBBox();
-        const y = c.l[1] + 6, x0 = bb.x - 3, x1 = bb.x + bb.width + 3;
-        shelf.setAttribute('x1', x0); shelf.setAttribute('x2', x1);
-        shelf.setAttribute('y1', y); shelf.setAttribute('y2', y);
-        const end = Math.abs(c.p[0] - x0) <= Math.abs(c.p[0] - x1) ? x0 : x1;
-        lead.setAttribute('points', `${c.p[0]},${c.p[1]} ${end},${y}`);
-        if (lead2) lead2.setAttribute('points', `${c.p2[0]},${c.p2[1]} ${x1},${y}`);
-        hit.setAttribute('x', bb.x - 6); hit.setAttribute('y', bb.y - 6);
-        hit.setAttribute('width', bb.width + 12); hit.setAttribute('height', bb.height + 14);
-      });
+    document.addEventListener('click', () => { if (pinned !== null) { pinned = null; clear(); } });
+    const layout = () => groups.forEach(g => {
+      const { lead, lead2, shelf, txt, hit, c } = g._parts;
+      const bb = txt.getBBox();
+      const y = c.l[1] + 6 * k, x0 = bb.x - 3 * k, x1 = bb.x + bb.width + 3 * k;
+      shelf.setAttribute('x1', x0); shelf.setAttribute('x2', x1);
+      shelf.setAttribute('y1', y); shelf.setAttribute('y2', y);
+      const end = Math.abs(c.p[0] - x0) <= Math.abs(c.p[0] - x1) ? x0 : x1;
+      lead.setAttribute('points', `${c.p[0]},${c.p[1]} ${end},${y}`);
+      if (lead2) lead2.setAttribute('points', `${c.p2[0]},${c.p2[1]} ${x1},${y}`);
+      hit.setAttribute('x', bb.x - 6 * k); hit.setAttribute('y', bb.y - 6 * k);
+      hit.setAttribute('width', bb.width + 12 * k); hit.setAttribute('height', bb.height + 14 * k);
+    });
+    const resize = () => {
+      if (!box.clientWidth) return;
+      k = cfg.w / box.clientWidth;
+      const compact = box.clientWidth < cfg.compactBelow;
+      box.classList.toggle('compact', compact);
+      svg.style.setProperty('--lbl', (14.5 * k) + 'px');
+      svg.style.setProperty('--num', (12 * k) + 'px');
+      svg.style.setProperty('--sw', (1.2) + 'px');
+      svg.querySelectorAll('.dot').forEach(d => d.setAttribute('r', (compact ? 11 : 5) * k));
+      svg.querySelectorAll('.halo').forEach(d => d.setAttribute('r', 10 * k));
+      layout();
     };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
-    const ro = new ResizeObserver(() => annot.classList.toggle('compact', annot.clientWidth < 460));
-    ro.observe(annot);
-  }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
+    new ResizeObserver(resize).observe(box);
+    annotCtl[box.dataset.annot] = { box, off: on => { box.classList.toggle('off', !on); if (!on) { pinned = null; clear(); } } };
+  });
+  const hint = document.querySelector('[data-annot-hint]');
   function setAnnotations(on) {
-    if (!annot) return;
-    annot.classList.toggle('off', !on);
+    if (annotCtl.pedalbox) annotCtl.pedalbox.off(on);
     if (hint) hint.hidden = !on;
-    if (!on) { pinned = null; tip.hidden = true; }
   }
 
   /* ---- Revision viewer ---- */
@@ -341,7 +363,7 @@
       btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       img.src = b.dataset.src; img.alt = b.dataset.alt;
       img.width = +b.dataset.w; img.height = +b.dataset.h;
-      annot.style.aspectRatio = b.dataset.w + ' / ' + b.dataset.h;
+      annotCtl.pedalbox.box.style.aspectRatio = b.dataset.w + ' / ' + b.dataset.h;
       setAnnotations(b.dataset.src.includes('v1-4'));
       const r = img.getBoundingClientRect();
       if (r.bottom < 80 || r.top > innerHeight) img.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

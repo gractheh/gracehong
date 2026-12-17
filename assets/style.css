@@ -134,12 +134,14 @@ h3 { margin: 0; font-size: 15px; font-weight: 700; }
 .annot-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .annot.off .annot-svg { display: none; }
 .annot-hint { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.annot-panel { margin: 8px 0 0; padding: clamp(14px, 3vw, 36px); background: radial-gradient(60% 80% at 45% 50%, #2a3036 0%, var(--panel) 80%); display: flex; flex-direction: column; align-items: center; }
+.annot-panel .annot { width: min(100%, 1040px); }
 
 .co { cursor: pointer; outline: none; }
 .co .lead, .co .shelf { fill: none; stroke: rgba(236,237,233,.55); stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke .15s; }
 .co .dot { fill: var(--orange); stroke: var(--bg); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.co .halo { fill: var(--orange); opacity: 0; transition: opacity .15s; }
-.co .lbl { fill: var(--text); font: 600 17px var(--font); paint-order: stroke; stroke: rgba(14,16,18,.85); stroke-width: 4px; stroke-linejoin: round; transition: fill .15s; }
+.co .halo { fill: var(--orange); opacity: 0; transition: opacity .15s; transform-box: fill-box; transform-origin: center; }
+.co .lbl { fill: var(--text); font: 600 var(--lbl, 17px) var(--font); paint-order: stroke; stroke: rgba(14,16,18,.85); stroke-width: 4px; stroke-linejoin: round; transition: fill .15s; }
 .co .num { display: none; }
 .co .hit { fill: transparent; }
 .co:hover .lead, .co:hover .shelf, .co.on .lead, .co.on .shelf, .co:focus-visible .lead, .co:focus-visible .shelf { stroke: var(--orange); }
@@ -148,12 +150,11 @@ h3 { margin: 0; font-size: 15px; font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
   .annot:not(.off) .co .halo { animation: ping 2.4s ease-out infinite; }
   .annot:not(.off) .co.on .halo, .annot:not(.off) .co:hover .halo { animation: none; }
-  @keyframes ping { 0% { opacity: .35; r: 6; } 70%, 100% { opacity: 0; r: 18; } }
+  @keyframes ping { 0% { opacity: .35; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(1.8); } }
 }
 /* Small widths: drop the labels, keep numbered markers that open the same description. */
 .annot.compact .lbl, .annot.compact .lead, .annot.compact .shelf, .annot.compact .hit { display: none; }
-.annot.compact .dot { r: 13; }
-.annot.compact .num { display: block; fill: var(--ink-on-orange); font: 800 15px var(--font); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.annot.compact .num { display: block; fill: var(--ink-on-orange); font: 800 var(--num, 15px) var(--font); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 
 .tip {
   position: absolute; z-index: 3; width: min(260px, 70vw);
@@ -219,7 +220,6 @@ h3 { margin: 0; font-size: 15px; font-weight: 700; }
 .lead-photo { margin: 0; }
 .lead-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
 .lead-photo.wide img { aspect-ratio: 4 / 3; }
-.cad-wide { margin-top: 22px; width: 100%; max-width: 640px; }
 
 .ticks { list-style: none; padding: 0; margin: 16px 0 0; max-width: 62ch; }
 .ticks li { position: relative; padding: 7px 0 7px 18px; border-top: 1px solid var(--line); }
