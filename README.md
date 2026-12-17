@@ -7,7 +7,7 @@ index.html          the whole page
 assets/style.css    styles
 assets/fonts/       Archivo (self-hosted, SIL Open Font License)
 assets/img/         photos and renders, resized to ≤2000 px
-resume.pdf          ← add this (public version: no street address)
+resume.pdf          one-page resume (rendered from the Grace Hong Resume doc)
 ```
 
 ## Edit content
