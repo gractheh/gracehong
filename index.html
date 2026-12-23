@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/img/hero-michigan.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
     </div>
 
     <a class="tile t-cad" href="#pedalbox">
-      <img src="assets/img/cad-pedalbox-v1-4.webp?v=2" alt="2027 pedalbox CAD, brake and throttle assemblies" width="737" height="758">
+      <img src="assets/img/cad-pedalbox-v1-4.webp?v=3" alt="2027 pedalbox CAD, brake and throttle assemblies" width="789" height="790">
       <span class="tag">2027 pedalbox, v1.4</span>
     </a>
 
@@ -67,18 +67,18 @@
     </div>
 
     <dl class="stats">
-      <div><dt>Total mass</dt><dd>2.44 kg</dd></div>
+      <div><dt>Brake pedal mass</dt><dd>91.38 g</dd></div>
       <div><dt>Driver adjustment</dt><dd>11.8 in</dd></div>
       <div><dt>Driver change</dt><dd>~30 s</dd></div>
-      <div><dt>Min. FOS, brake at 2000 N</dt><dd>1.85</dd></div>
+      <div><dt>Min. FOS, brake at 2000 N</dt><dd>3.23</dd></div>
     </dl>
 
     <div class="rev" data-rev>
       <figure class="rev-view">
         <span class="wm" aria-hidden="true" data-wm>v1.4</span>
         <div class="annot" data-annot="pedalbox">
-          <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp?v=2" alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" width="737" height="758">
-          <svg class="annot-svg" viewBox="0 0 737 758" aria-hidden="true"></svg>
+          <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp?v=3" alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" width="789" height="790">
+          <svg class="annot-svg" viewBox="0 0 789 790" aria-hidden="true"></svg>
           <div class="tip" role="tooltip" hidden><b></b><span></span></div>
         </div>
         <figcaption class="annot-hint" data-annot-hint>Hover or tap a label for details.</figcaption>
@@ -93,15 +93,23 @@
         <li><button type="button" aria-pressed="false" data-src="assets/img/cad-pedalbox-v1-3.webp?v=2" data-w="734" data-h="740" data-alt="Pedalbox v1.3 CAD at full pedal travel">
           <span class="v">v1.3</span><span class="s">Late redesign</span>
           <span class="n">Swapped the spring plunger for quick-release pins on the side of the rails just before freeze. CAD, FEA, and testing redone in 5 days.</span></button></li>
-        <li><button type="button" aria-pressed="true" data-src="assets/img/cad-pedalbox-v1-4.webp?v=2" data-w="737" data-h="758" data-alt="Pedalbox v1.4 CAD">
+        <li><button type="button" aria-pressed="true" data-src="assets/img/cad-pedalbox-v1-4.webp?v=3" data-w="789" data-h="790" data-alt="Pedalbox v1.4 CAD">
           <span class="v">v1.4</span><span class="s">Design freeze</span>
-          <span class="n">FEA-pocketed 7075-T6 side plates, dual master cylinders on a balance bar, bronze-sleeved pivots, carbon fiber heel cups.</span></button></li>
+          <span class="n">Trussed 91.38 g brake pedal, FEA-pocketed 7075-T6 side plates, dual master cylinders on a balance bar, bronze-sleeved pivots, carbon fiber heel cups.</span></button></li>
       </ol>
     </div>
 
     <div class="strip">
       <h3>Analysis</h3>
-      <p>ANSYS static structural at FSAE rules loads. Throttle: 1250 N, min. FOS 1.41, 2.56 mm max deflection.</p>
+      <p>ANSYS static structural at FSAE rules loads.</p>
+      <p class="sub-h">Brake pedal, 2000 N: min. FOS 3.23, 153 MPa peak stress, 0.085 mm max deflection</p>
+      <div class="row r-brake">
+        <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-brake-arm.webp" alt="Trussed brake pedal arm CAD" width="155" height="761" loading="lazy"></button><figcaption>Trussed arm, 91.38 g</figcaption></figure>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-von-mises.jpg" alt="Brake pedal von Mises stress plot, 153 MPa max" width="414" height="623" loading="lazy"></button><figcaption>Von Mises stress</figcaption></figure>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-deformation.jpg" alt="Brake pedal total deformation plot, 0.085 mm max" width="410" height="617" loading="lazy"></button><figcaption>Total deformation</figcaption></figure>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-fos.jpg" alt="Brake pedal factor of safety plot, 3.23 min" width="402" height="617" loading="lazy"></button><figcaption>Factor of safety</figcaption></figure>
+      </div>
+      <p class="sub-h">Throttle pedal, 1250 N: min. FOS 1.41, 2.56 mm max deflection</p>
       <div class="row r-fea">
         <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-von-mises.jpg" alt="Throttle von Mises stress plot" width="791" height="613" loading="lazy"></button><figcaption>Von Mises stress</figcaption></figure>
         <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-deformation.jpg" alt="Throttle total deformation plot" width="842" height="631" loading="lazy"></button><figcaption>Total deformation</figcaption></figure>
@@ -112,9 +120,8 @@
     <div class="strip">
       <h3>Mechanism</h3>
       <div class="row r-4">
-        <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-brake-clevis.webp" alt="Brake clevis with quick-release pin" width="836" height="618" loading="lazy"></button><figcaption>Brake clevis, quick-release pin</figcaption></figure>
-        <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-throttle-linkage.webp" alt="Throttle linkage and pivot" width="925" height="680" loading="lazy"></button><figcaption>Throttle linkage and pivot</figcaption></figure>
-        <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-side-plate.webp?v=2" alt="Pocketed side plate" width="928" height="423" loading="lazy"></button><figcaption>Pocketed 7075-T6 side plate</figcaption></figure>
+        <figure class="span2"><button class="zoom white" type="button" data-zoom><img src="assets/img/cad-front-views.jpg" alt="Front views of the throttle assembly with torsion springs and the brake assembly with dual master cylinders" width="1317" height="705" loading="lazy"></button><figcaption>Throttle (left) and brake (right), from the front</figcaption></figure>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/cad-reservoirs.jpg" alt="Fluid reservoirs, master cylinder clevises and bronze-sleeved brake pivot" width="795" height="670" loading="lazy"></button><figcaption>Reservoirs, clevises, bronze-sleeved pivot</figcaption></figure>
         <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pedalbox-in-car.jpg" alt="Pedalbox packaged in the 2027 chassis CAD" width="776" height="741" loading="lazy"></button><figcaption>Packaged in the 2027 chassis</figcaption></figure>
       </div>
     </div>
@@ -258,16 +265,16 @@
 {
   /* ---- Labeled CAD callouts. p = part point(s), l = label baseline start, in render pixels. ---- */
   const ANNOTS = {
-    pedalbox: { w: 737, h: 758, compactBelow: 460, items: [
-      { t: 'Fluid reservoirs', p: [112, 160], l: [18, 58], d: 'Brake fluid reservoirs for the two master cylinders.' },
-      { t: 'Brake pedal', p: [226, 238], l: [252, 176], d: 'Checked in ANSYS at the FSAE 2000 N pedal load, minimum safety factor 1.85. 5.2:1 pedal ratio.' },
-      { t: 'Master cylinders', p: [66, 448], l: [8, 336], d: 'Dual master cylinders on a balance bar, mounted vertically to set the brake ratio and clear the packaging.' },
-      { t: 'Quick-release pins', p: [112, 566], l: [14, 652], d: 'Side quick-release pins lock each carrier to its rail: 11.8 in of adjustment, about 30 s per driver change. They replaced a spring plunger just before design freeze.' },
-      { t: 'Carbon fiber heel cups', p: [296, 556], p2: [452, 432], l: [338, 604], d: 'Both pedals get carbon fiber heel cups to locate the driver\u2019s heel. The CAD texture doesn\u2019t show it on the throttle side.' },
-      { t: '6061-T6 rail', p: [468, 708], l: [522, 736], d: 'Machined in-house on the manual mill. Floor-bolt holes are countersunk so the bolts can be run in with an impact.' },
-      { t: 'Throttle pedal', p: [414, 112], l: [474, 64], d: 'Analyzed at 1250 N: minimum safety factor 1.41, 2.56 mm max deflection.' },
-      { t: 'Pocketed side walls', p: [268, 330], l: [474, 246], d: '7075-T6 side walls, pocketed using FEA results. Cut by SendCutSend and black anodized.' },
-      { t: 'Torsion springs', p: [318, 386], l: [474, 290], d: 'Torsion springs packaged inside the assembly return the throttle pedal and set pedal feel.' }
+    pedalbox: { w: 789, h: 790, compactBelow: 460, items: [
+      { t: 'Fluid reservoirs', p: [146, 150], l: [18, 64], d: 'Brake fluid reservoirs for the two master cylinders.' },
+      { t: 'Brake pedal', p: [206, 352], l: [258, 324], d: 'Trussed arm, 91.38 g. ANSYS at the FSAE 2000 N pedal load: minimum safety factor 3.23, 0.085 mm max deflection. 5.2:1 pedal ratio.' },
+      { t: 'Master cylinders', p: [62, 446], l: [8, 336], d: 'Dual master cylinders on a balance bar, mounted vertically to set the brake ratio and clear the packaging.' },
+      { t: 'Quick-release pins', p: [146, 598], l: [14, 670], d: 'Side pins lock each carrier to its rail: 11.8 in of adjustment, about 30 s per driver change. They replaced a spring plunger just before design freeze.' },
+      { t: 'Carbon fiber heel cups', p: [282, 556], p2: [512, 470], l: [394, 608], d: 'Both pedals get carbon fiber heel cups to locate the driver\u2019s heel.' },
+      { t: '6061-T6 rail', p: [522, 736], l: [560, 768], d: 'Machined in-house on the manual mill. Floor-bolt holes are countersunk so the bolts can be run in with an impact.' },
+      { t: 'Throttle pedal', p: [452, 104], l: [500, 60], d: 'Analyzed at 1250 N: minimum safety factor 1.41, 2.56 mm max deflection.' },
+      { t: 'Pocketed side walls', p: [316, 392], l: [500, 262], d: '7075-T6 side walls, pocketed using FEA results. Cut by SendCutSend and black anodized.' },
+      { t: 'Torsion springs', p: [356, 452], l: [500, 308], d: 'Packaged inside the assembly to return the throttle pedal and set pedal feel.' }
     ]},
     pushbar: { w: 1100, h: 496, compactBelow: 560, items: [
       { t: 'Wheels', p: [168, 334], l: [24, 150], d: 'Roll the car around the paddock. With the bar flipped upside down, the wheels let it jack the car up on its rear wheels.' },
