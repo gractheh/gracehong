@@ -137,13 +137,11 @@ a.tile:hover img { transform: scale(1.035); }
 .links a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .links a:hover { text-decoration-thickness: 3px; }
 
-/* One orchestrated load: the name settles, then the pedalbox rolls in over it. */
+/* On load the name settles; the pedalbox is there at once and starts coming apart. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-name { animation: name-in .8s cubic-bezier(.2,.7,.2,1) both; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .hero-cad img { animation: cad-in 1s cubic-bezier(.2,.7,.2,1) .18s both; }
   .hero-cad { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
   @keyframes name-in { from { opacity: 0; transform: translateY(4%); } to { opacity: 1; } }
-  @keyframes cad-in { from { opacity: 0; transform: translateX(5%) scale(.97); } to { opacity: 1; transform: none; } }
 }
 
 /* ---------- Sections ---------- */
