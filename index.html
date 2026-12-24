@@ -7,49 +7,47 @@
 <meta name="description" content="Grace Hong, mechanical engineering student at Brown University and Pedalbox Lead at Brown Formula Racing.">
 <meta property="og:title" content="Grace Hong, Mechanical Engineering">
 <meta property="og:description" content="Pedalbox Lead at Brown Formula Racing. Mechanical engineering at Brown University.">
-<meta property="og:image" content="assets/img/hero-michigan.jpg">
+<meta property="og:image" content="https://gractheh.github.io/gracehong/assets/img/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=15">
+<link rel="stylesheet" href="assets/style.css?v=16">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <nav class="nav" aria-label="Sections">
-    <a href="#pedalbox">Pedalbox</a>
-    <a href="#pushbar">Push-bar</a>
-    <a href="#research">Research</a>
-    <a href="#leadership">Leadership</a>
-    <a class="nav-cta tick" href="resume.pdf">Resume</a>
-  </nav>
+  <div class="hero" data-hero>
+    <nav class="nav" aria-label="Sections">
+      <a href="#pedalbox">Pedalbox</a>
+      <a href="#pushbar">Push-bar</a>
+      <a href="#research">Research</a>
+      <a href="#leadership">Leadership</a>
+      <a class="nav-cta tick" href="resume.pdf">Resume</a>
+    </nav>
+    <h1 class="hero-name"><span>Grace</span> <span>Hong</span></h1>
+    <a class="hero-cad" href="#parts" aria-label="2027 pedalbox: explore the parts">
+      <img src="assets/img/hero-pedalbox.webp?v=1" srcset="assets/img/hero-pedalbox-sm.webp?v=1 1100w, assets/img/hero-pedalbox.webp?v=1 2300w" sizes="(max-width: 760px) 118vw, min(1150px, 104vh)" alt="Render of the 2027 Brown Formula Racing pedalbox seen from behind: gold master cylinders, trussed brake and throttle pedals, black side walls" width="2300" height="1900" fetchpriority="high">
+    </a>
+    <div class="hero-foot">
+      <p class="who">Mechanical Engineering, Brown<span class="wide"> University</span> ’29<br>Pedalbox Lead, Brown Formula Racing<br><a href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a></p>
+      <p class="hero-part"><span>2027 FSAE pedalbox</span><a href="#parts">See every part</a></p>
+    </div>
+  </div>
 
-  <div class="bento">
-    <a class="tile t-car" href="#pedalbox">
+  <div class="photos">
+    <a class="tile" href="#pedalbox">
       <img src="assets/img/hero-michigan.jpg" alt="Grace in the Brown Formula Racing car at Michigan International Speedway" width="2000" height="1331">
       <span class="tag">FSAE Michigan, 2026</span>
     </a>
-
-    <div class="tile t-name">
-      <h1>Grace<br>Hong</h1>
-      <p class="who">Mechanical Engineering, Brown University ’29<br>Pedalbox Lead, Brown Formula Racing</p>
-      <p class="links"><a href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a><a href="resume.pdf">Resume (PDF)</a></p>
-    </div>
-
-    <a class="tile t-cad" href="#pedalbox">
-      <img src="assets/img/cad-pedalbox-v1-4.webp?v=4" alt="2027 pedalbox render, brake and throttle assemblies" width="1400" height="1400">
-      <span class="tag">2027 pedalbox, v1.4</span>
-    </a>
-
-    <a class="tile t-a" href="#pedalbox">
+    <a class="tile" href="#pedalbox">
       <img src="assets/img/sidewalls-level.jpg" alt="Black anodized pedalbox side walls pinned to a machined rail with quick-release pins" width="1300" height="962">
       <span class="tag">Pedalbox side walls</span>
     </a>
-    <a class="tile t-b" href="#leadership">
+    <a class="tile" href="#leadership">
       <img src="assets/img/spacer.jpg" alt="Grace in shop coveralls holding a machined spacer" width="574" height="465">
       <span class="tag">Machine shop</span>
     </a>
-    <a class="tile t-c" href="#pushbar">
+    <a class="tile" href="#pushbar">
       <img src="assets/img/pushbar-competition.jpg" alt="Push-bar on the car in the paddock" width="646" height="594">
       <span class="tag">Push-bar</span>
     </a>
@@ -73,7 +71,7 @@
       <div><dt>Min. FOS, brake at 2000 N</dt><dd>3.23</dd></div>
     </dl>
 
-    <div class="rev" data-rev>
+    <div class="rev" id="parts" data-rev>
       <figure class="rev-view">
         <span class="wm" aria-hidden="true" data-wm>v1.4</span>
         <div class="annot" data-annot="pedalbox">
@@ -447,6 +445,15 @@
       const r = img.getBoundingClientRect();
       if (r.bottom < 80 || r.top > innerHeight) img.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }));
+  }
+
+  /* ---- Hero: the name and the pedalbox shift slightly against each other with the pointer ---- */
+  const hero = document.querySelector('[data-hero]');
+  if (hero && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    hero.addEventListener('pointermove', e => {
+      hero.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+      hero.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+    });
   }
 
   /* ---- Video: plays while on screen; with reduced motion it waits for the viewer ---- */
