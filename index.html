@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/img/hero-michigan.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
     </div>
 
     <a class="tile t-cad" href="#pedalbox">
-      <img src="assets/img/cad-pedalbox-v1-4.webp?v=3" alt="2027 pedalbox CAD, brake and throttle assemblies" width="789" height="790">
+      <img src="assets/img/cad-pedalbox-v1-4.webp?v=4" alt="2027 pedalbox render, brake and throttle assemblies" width="1400" height="1400">
       <span class="tag">2027 pedalbox, v1.4</span>
     </a>
 
@@ -77,11 +77,22 @@
       <figure class="rev-view">
         <span class="wm" aria-hidden="true" data-wm>v1.4</span>
         <div class="annot" data-annot="pedalbox">
-          <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp?v=3" alt="Pedalbox v1.4 CAD, brake assembly on the left and throttle on the right" width="789" height="790">
-          <svg class="annot-svg" viewBox="0 0 789 790" aria-hidden="true"></svg>
-          <div class="tip" role="tooltip" hidden><b></b><span></span></div>
+          <img data-rev-img src="assets/img/cad-pedalbox-v1-4.webp?v=4" alt="Pedalbox v1.4 render, brake assembly on the left and throttle on the right" width="1400" height="1400">
+          <svg class="annot-svg" viewBox="0 0 700 700" aria-hidden="true"></svg>
         </div>
-        <figcaption class="annot-hint" data-annot-hint>Hover or tap a label for details.</figcaption>
+        <figcaption class="annot-hint" data-annot-hint>Click or tap a part to zoom in.</figcaption>
+        <div class="zv" data-zv role="group" aria-label="Part close-up" inert>
+          <div class="zv-stage" data-zv-stage></div>
+          <div class="zv-bar">
+            <div class="zv-text" aria-live="polite"><b data-zv-t></b><p data-zv-d></p></div>
+            <div class="zv-nav">
+              <button type="button" class="tick" data-zv-prev aria-label="Previous part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+              <span data-zv-n></span>
+              <button type="button" class="tick" data-zv-next aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+              <button type="button" class="tick zv-full" data-zv-close>Full view</button>
+            </div>
+          </div>
+        </div>
       </figure>
       <ol class="rev-list">
         <li><button type="button" aria-pressed="false" data-src="assets/img/cad-pedalbox-v1-1.webp?v=2" data-w="659" data-h="711" data-alt="Pedalbox v1.1 CAD">
@@ -93,7 +104,7 @@
         <li><button type="button" aria-pressed="false" data-src="assets/img/cad-pedalbox-v1-3.webp?v=2" data-w="734" data-h="740" data-alt="Pedalbox v1.3 CAD at full pedal travel">
           <span class="v">v1.3</span><span class="s">Late redesign</span>
           <span class="n">Swapped the spring plunger for quick-release pins on the side of the rails just before freeze. CAD, FEA, and testing redone in 5 days.</span></button></li>
-        <li><button type="button" aria-pressed="true" data-src="assets/img/cad-pedalbox-v1-4.webp?v=3" data-w="789" data-h="790" data-alt="Pedalbox v1.4 CAD">
+        <li><button type="button" aria-pressed="true" data-src="assets/img/cad-pedalbox-v1-4.webp?v=4" data-w="1400" data-h="1400" data-alt="Pedalbox v1.4 CAD">
           <span class="v">v1.4</span><span class="s">Design freeze</span>
           <span class="n">Trussed 91.38 g brake pedal, FEA-pocketed 7075-T6 side plates, dual master cylinders on a balance bar, bronze-sleeved pivots, carbon fiber heel cups.</span></button></li>
       </ol>
@@ -109,7 +120,7 @@
         <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-deformation.jpg" alt="Brake pedal total deformation plot, 0.085 mm max" width="410" height="617" loading="lazy"></button><figcaption>Total deformation</figcaption></figure>
         <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-fos.jpg" alt="Brake pedal factor of safety plot, 3.23 min" width="402" height="617" loading="lazy"></button><figcaption>Factor of safety</figcaption></figure>
       </div>
-      <p class="sub-h">Throttle pedal, 1250 N: min. FOS 1.41, 2.56 mm max deflection</p>
+      <p class="sub-h">Throttle pedal, earlier version, 1250 N: min. FOS 1.41, 2.56 mm max deflection</p>
       <div class="row r-fea">
         <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-von-mises.jpg" alt="Throttle von Mises stress plot" width="791" height="613" loading="lazy"></button><figcaption>Von Mises stress</figcaption></figure>
         <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-deformation.jpg" alt="Throttle total deformation plot" width="842" height="631" loading="lazy"></button><figcaption>Total deformation</figcaption></figure>
@@ -120,8 +131,8 @@
     <div class="strip">
       <h3>Mechanism</h3>
       <div class="row r-4">
-        <figure class="span2"><button class="zoom white" type="button" data-zoom><img src="assets/img/cad-front-views.jpg" alt="Front views of the throttle assembly with torsion springs and the brake assembly with dual master cylinders" width="1317" height="705" loading="lazy"></button><figcaption>Throttle (left) and brake (right), from the front</figcaption></figure>
-        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/cad-reservoirs.jpg" alt="Fluid reservoirs, master cylinder clevises and bronze-sleeved brake pivot" width="795" height="670" loading="lazy"></button><figcaption>Reservoirs, clevises, bronze-sleeved pivot</figcaption></figure>
+        <figure class="span2"><button class="zoom" type="button" data-zoom><img src="assets/img/cad-front-views.jpg?v=2" alt="Front view of the throttle assembly with torsion springs and the brake assembly with dual master cylinders" width="1600" height="600" loading="lazy"></button><figcaption>Throttle (left) and brake (right), from the front</figcaption></figure>
+        <figure><button class="zoom" type="button" data-zoom><img src="assets/img/cad-reservoirs.jpg?v=2" alt="Fluid reservoirs, blue mount, balance bar and master cylinder clevises" width="1600" height="1104" loading="lazy"></button><figcaption>Reservoirs, balance bar, clevises</figcaption></figure>
         <figure><button class="zoom" type="button" data-zoom><img src="assets/img/pedalbox-in-car.jpg" alt="Pedalbox packaged in the 2027 chassis CAD" width="776" height="741" loading="lazy"></button><figcaption>Packaged in the 2027 chassis</figcaption></figure>
       </div>
     </div>
@@ -265,16 +276,16 @@
 {
   /* ---- Labeled CAD callouts. p = part point(s), l = label baseline start, in render pixels. ---- */
   const ANNOTS = {
-    pedalbox: { w: 789, h: 790, compactBelow: 460, items: [
-      { t: 'Fluid reservoirs', p: [146, 150], l: [18, 64], d: 'Brake fluid reservoirs for the two master cylinders.' },
-      { t: 'Brake pedal', p: [206, 352], l: [258, 324], d: 'Trussed arm, 91.38 g. ANSYS at the FSAE 2000 N pedal load: minimum safety factor 3.23, 0.085 mm max deflection. 5.2:1 pedal ratio.' },
-      { t: 'Master cylinders', p: [62, 446], l: [8, 336], d: 'Dual master cylinders on a balance bar, mounted vertically to set the brake ratio and clear the packaging.' },
-      { t: 'Quick-release pins', p: [146, 598], l: [14, 670], d: 'Side pins lock each carrier to its rail: 11.8 in of adjustment, about 30 s per driver change. They replaced a spring plunger just before design freeze.' },
-      { t: 'Carbon fiber heel cups', p: [282, 556], p2: [512, 470], l: [394, 608], d: 'Both pedals get carbon fiber heel cups to locate the driver\u2019s heel.' },
-      { t: '6061-T6 rail', p: [522, 736], l: [560, 768], d: 'Machined in-house on the manual mill. Floor-bolt holes are countersunk so the bolts can be run in with an impact.' },
-      { t: 'Throttle pedal', p: [452, 104], l: [500, 60], d: 'Analyzed at 1250 N: minimum safety factor 1.41, 2.56 mm max deflection.' },
-      { t: 'Pocketed side walls', p: [316, 392], l: [500, 262], d: '7075-T6 side walls, pocketed using FEA results. Cut by SendCutSend and black anodized.' },
-      { t: 'Torsion springs', p: [356, 452], l: [500, 308], d: 'Packaged inside the assembly to return the throttle pedal and set pedal feel.' }
+    pedalbox: { w: 700, h: 700, compactBelow: 460, zoom: true, items: [
+      { t: 'Fluid reservoirs', z: 'reservoirs', p: [120, 139], l: [4, 66], d: 'Brake fluid reservoirs for the two master cylinders, held on a mount behind the pedal face.' },
+      { t: 'Brake pedal', z: 'brake', p: [186, 333], l: [226, 292], d: 'Trussed arm, 91.38 g. ANSYS at the FSAE 2000 N pedal load: minimum safety factor 3.23, 0.085 mm max deflection. 5.2:1 pedal ratio.' },
+      { t: 'Master cylinders', z: 'cylinders', p: [87, 397], l: [2, 290], d: 'Dual master cylinders on a balance bar, mounted vertically to set the brake ratio and clear the packaging.' },
+      { t: 'Quick-release pins', z: 'pins', p: [128, 502], l: [2, 592], d: 'Side pins lock each carrier to its rail: 11.8 in of adjustment, about 30 s per driver change. They replaced a spring plunger just before design freeze.' },
+      { t: 'Carbon fiber heel cups', z: 'heelcups', p: [222, 496], p2: [409, 418], l: [322, 512], d: 'Both pedals get carbon fiber heel cups to locate the driver\u2019s heel.' },
+      { t: '6061-T6 rail', z: 'rail', p: [419, 609], l: [500, 682], d: 'Machined in-house on the manual mill. Floor-bolt holes are countersunk so the bolts can be run in with an impact.' },
+      { t: 'Throttle pedal', z: 'throttle', p: [379, 99], l: [480, 66], d: 'Trussed 0.5 in arm, lightened the same way as the brake pedal. It pivots on two flanged bronze sleeves.' },
+      { t: 'Pocketed side walls', z: 'walls', p: [293, 321], l: [480, 252], d: '7075-T6 side walls, pocketed using FEA results. Cut by SendCutSend and black anodized.' },
+      { t: 'Torsion springs', z: 'springs', p: [321, 386], l: [480, 306], d: 'One 90\u00b0 spring on each side. Pressing the pedal closes the legs, which returns the throttle and sets pedal feel.' }
     ]},
     pushbar: { w: 1100, h: 496, compactBelow: 560, items: [
       { t: 'Wheels', p: [168, 334], l: [24, 150], d: 'Roll the car around the paddock. With the bar flipped upside down, the wheels let it jack the car up on its rear wheels.' },
@@ -292,6 +303,7 @@
     return e;
   }
   const annotCtl = {};
+  let openZoom = () => {}, closeZoom = () => {};
   document.querySelectorAll('[data-annot]').forEach(box => {
     const cfg = ANNOTS[box.dataset.annot];
     if (!cfg) return;
@@ -300,8 +312,10 @@
     let k = 1;                                   // render px per screen px; set on resize
     const groups = [];
     let pinned = null;
-    const clear = () => { tip.hidden = true; groups.forEach(g => g.classList.remove('on')); };
+    const clear = () => { if (tip) tip.hidden = true; groups.forEach(g => g.classList.remove('on')); };
     const show = i => {
+      groups.forEach((g, j) => g.classList.toggle('on', j === i));
+      if (!tip) return;
       const c = cfg.items[i];
       tip.querySelector('b').textContent = c.t;
       tip.querySelector('span').textContent = c.d;
@@ -312,7 +326,6 @@
       tip.classList.toggle('right', x < 0.25);
       tip.classList.toggle('left', x > 0.72);
       tip.hidden = false;
-      groups.forEach((g, j) => g.classList.toggle('on', j === i));
     };
     cfg.items.forEach((c, i) => {
       const g = el('g', { class: 'co', tabindex: '0', role: 'button', 'aria-label': c.t + ': ' + c.d }, svg);
@@ -333,8 +346,8 @@
       g.addEventListener('mouseleave', () => { if (pinned === null) clear(); });
       g.addEventListener('focus', () => show(i));
       g.addEventListener('blur', () => { pinned = null; clear(); });
-      g.addEventListener('click', e => { e.stopPropagation(); pinned = pinned === i ? null : i; pinned === null ? clear() : show(i); });
-      g.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; clear(); g.blur(); } });
+      g.addEventListener('click', e => { e.stopPropagation(); if (cfg.zoom) { openZoom(i); return; } pinned = pinned === i ? null : i; pinned === null ? clear() : show(i); });
+      g.addEventListener('keydown', e => { if (cfg.zoom && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openZoom(i); return; } if (e.key === 'Escape') { pinned = null; clear(); g.blur(); } });
       groups.push(g);
     });
     document.addEventListener('click', () => { if (pinned !== null) { pinned = null; clear(); } });
@@ -365,12 +378,57 @@
     };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
     new ResizeObserver(resize).observe(box);
-    annotCtl[box.dataset.annot] = { box, off: on => { box.classList.toggle('off', !on); if (!on) { pinned = null; clear(); } else requestAnimationFrame(resize); } };
+    annotCtl[box.dataset.annot] = { box, groups, off: on => { box.classList.toggle('off', !on); if (!on) { pinned = null; clear(); } else requestAnimationFrame(resize); } };
   });
   const hint = document.querySelector('[data-annot-hint]');
   function setAnnotations(on) {
     if (annotCtl.pedalbox) annotCtl.pedalbox.off(on);
     if (hint) hint.style.visibility = on ? 'visible' : 'hidden';
+  }
+
+  /* ---- Click a part: the render pushes in toward it, then its close-up fades in ---- */
+  const zv = document.querySelector('[data-zv]');
+  if (zv) {
+    const items = ANNOTS.pedalbox.items, cfg = ANNOTS.pedalbox, view = zv.parentElement;
+    const q = n => zv.querySelector('[data-zv-' + n + ']');
+    const base = view.querySelector('[data-rev-img]'), stage = q('stage');
+    const src = i => 'assets/img/zoom/' + items[i].z + '.webp?v=1';
+    let cur = -1, warmed = false;
+    const imgs = items.map((c, i) => { const m = new Image(); m.alt = c.t + ' close-up'; m.decoding = 'async'; stage.appendChild(m); return m; });
+    const load = i => { const m = imgs[(i + items.length) % items.length]; if (!m.src) m.src = src(imgs.indexOf(m)); return m; };
+    view.addEventListener('pointerenter', () => { if (!warmed) { warmed = true; items.forEach((_, i) => load(i)); } });
+    const paint = i => {
+      cur = (i + items.length) % items.length;
+      const m = load(cur), c = items[cur], mine = cur;
+      load(cur + 1); load(cur - 1);
+      q('t').textContent = c.t; q('d').textContent = c.d; q('n').textContent = (cur + 1) + ' of ' + items.length;
+      (m.decode ? m.decode().catch(() => {}) : Promise.resolve()).then(() => { if (mine === cur) imgs.forEach(x => x.classList.toggle('in', x === m)); });
+    };
+    openZoom = i => {
+      base.style.transformOrigin = (items[i].p[0] / cfg.w * 100) + '% ' + (items[i].p[1] / cfg.h * 100) + '%';
+      imgs.forEach(x => x.classList.remove('in'));
+      paint(i);
+      view.classList.add('zoomed'); zv.inert = false;
+      q('close').focus({ preventScroll: true });
+    };
+    closeZoom = refocus => {
+      if (cur < 0) return;
+      base.style.transformOrigin = (items[cur].p[0] / cfg.w * 100) + '% ' + (items[cur].p[1] / cfg.h * 100) + '%';
+      view.classList.remove('zoomed'); zv.inert = true;
+      if (refocus) annotCtl.pedalbox.groups[cur].focus({ preventScroll: true });
+      cur = -1;
+    };
+    q('prev').addEventListener('click', () => paint(cur - 1));
+    q('next').addEventListener('click', () => paint(cur + 1));
+    q('close').addEventListener('click', () => closeZoom(true));
+    zv.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeZoom(true);
+      else if (e.key === 'ArrowRight') paint(cur + 1);
+      else if (e.key === 'ArrowLeft') paint(cur - 1);
+    });
+    let tx = null;
+    stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 45) paint(cur + (d < 0 ? 1 : -1)); }, { passive: true });
   }
 
   /* ---- Revision viewer ---- */
@@ -379,6 +437,7 @@
     const img = rev.querySelector('[data-rev-img]');
     const btns = rev.querySelectorAll('.rev-list button');
     btns.forEach(b => b.addEventListener('click', () => {
+      closeZoom(false);
       btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       img.src = b.dataset.src; img.alt = b.dataset.alt;
       img.width = +b.dataset.w; img.height = +b.dataset.h;
