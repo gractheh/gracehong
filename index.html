@@ -44,7 +44,7 @@
   </div>
 
 <script>
-/* ---- Hero: exploded view. The video stacks colour over its alpha matte; WebGL puts them back together so the parts float over the name. ---- */
+/* ---- Hero: exploded view. The video holds colour beside its alpha matte; WebGL puts them back together so the parts float over the name. ---- */
 (() => {
   const box = document.querySelector('.hero-cad'), cv = document.querySelector('[data-hero-canvas]'), btn = document.querySelector('[data-hero-play]');
   if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
@@ -53,7 +53,7 @@
   const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){float y=v.y*.4985;vec3 c=texture2D(t,vec2(v.x,y)).rgb;float a=texture2D(t,vec2(v.x,y+.5)).g;a=clamp((a-.012)/.976,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision highp float;uniform sampler2D t;varying vec2 v;void main(){float x=v.x*.4985;vec3 c=texture2D(t,vec2(x,v.y)).rgb;float a=texture2D(t,vec2(x+.5,v.y)).g;a=clamp((a-.012)/.976,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a);}'));
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
   gl.useProgram(pr);
@@ -64,9 +64,13 @@
   [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1]));
   const v = document.createElement('video');
   v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.src = 'assets/img/hero-explode.' + (v.canPlayType('video/mp4; codecs="avc1.64002A"') ? 'mp4' : 'webm') + '?v=2';
+  const slow = navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || '');
+  const big = box.clientWidth * Math.min(devicePixelRatio || 1, 2) > 1300 && innerWidth > 760 && !slow && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4000;
+  if (big) { cv.width = 2000; cv.height = 1654; gl.viewport(0, 0, 2000, 1654); }
+  const mp4 = v.canPlayType('video/mp4; codecs="avc1.' + (big ? '640033' : '64002A') + '"');
+  v.src = 'assets/img/hero-explode' + (big ? '-hq' : '') + (mp4 ? '.mp4' : '.webm') + '?v=3';
   let want = true, seen = true, raf = 0, last = -1;
-  const OPEN = [2.9, 7.2];                     // seconds during which the parts hang apart
+  const OPEN = [2.2, 6.7];                     // seconds during which the parts hang apart
   const draw = () => {
     raf = requestAnimationFrame(draw);
     if (v.readyState < 2 || v.currentTime === last) return;
