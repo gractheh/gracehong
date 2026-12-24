@@ -485,14 +485,14 @@
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1]));
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.src = 'assets/img/hero-explode.mp4?v=1';
+    v.src = 'assets/img/hero-explode.' + (v.canPlayType('video/mp4; codecs="avc1.64002A"') ? 'mp4' : 'webm') + '?v=1';
     let want = true, seen = true, raf = 0, last = -1;
     const OPEN = [5.1, 9.4];                     // seconds during which the parts hang apart
     const draw = () => {
       raf = requestAnimationFrame(draw);
       if (v.readyState < 2 || v.currentTime === last) return;
       last = v.currentTime;
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); } catch (e) { want = false; sync(); btn.hidden = true; return; }
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       box.classList.add('live');
       box.classList.toggle('open', last > OPEN[0] && last < OPEN[1]);
