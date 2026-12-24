@@ -9,8 +9,9 @@
 <meta property="og:description" content="Pedalbox Lead at Brown Formula Racing. Mechanical engineering at Brown University.">
 <meta property="og:image" content="https://gractheh.github.io/gracehong/assets/img/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=16b">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,10 +28,18 @@
     <h1 class="hero-name"><span>Grace</span> <span>Hong</span></h1>
     <a class="hero-cad" href="#parts" aria-label="2027 pedalbox: explore the parts">
       <img src="assets/img/hero-pedalbox.webp?v=1" srcset="assets/img/hero-pedalbox-sm.webp?v=1 1100w, assets/img/hero-pedalbox.webp?v=1 2300w" sizes="(max-width: 760px) 118vw, min(1150px, 104vh)" alt="Render of the 2027 Brown Formula Racing pedalbox seen from behind: gold master cylinders, trussed brake and throttle pedals, black side walls" width="2300" height="1900" fetchpriority="high">
+      <canvas data-hero-canvas width="1200" height="992" aria-hidden="true"></canvas>
+      <span class="hero-tag" style="left:66.2%;top:12.5%;--ln:30px;--i:0" aria-hidden="true"><b>Fluid reservoirs</b></span>
+      <span class="hero-tag" style="left:73.9%;top:26%;--ln:30px;--i:1" aria-hidden="true"><b>Carbon fiber pedal faces</b></span>
+      <span class="hero-tag l" style="left:31%;top:38%;--ln:30px;--i:2" aria-hidden="true"><b>Trussed throttle pedal</b></span>
+      <span class="hero-tag l" style="left:57.8%;top:31.4%;--ln:70px;--i:3" aria-hidden="true"><b>Brake pedal, 91.38 g</b></span>
+      <span class="hero-tag" style="left:74.5%;top:62.6%;--ln:30px;--i:4" aria-hidden="true"><b>Carbon fiber heel cups</b></span>
+      <span class="hero-tag" style="left:66.8%;top:75%;--ln:44px;--i:5" aria-hidden="true"><b>Master cylinders</b></span>
+      <span class="hero-tag" style="left:75.2%;top:92%;--ln:24px;--i:6" aria-hidden="true"><b>Quick-release pins</b></span>
     </a>
     <div class="hero-foot">
       <p class="who">Mechanical Engineering, Brown<span class="wide"> University</span> ’29<br>Pedalbox Lead, Brown Formula Racing<br><a href="mailto:grace_hong@brown.edu">grace_hong@brown.edu</a></p>
-      <p class="hero-part"><span>2027 FSAE pedalbox</span><a href="#parts">See every part</a></p>
+      <p class="hero-part"><span>2027 FSAE pedalbox</span><span class="hero-btns"><button class="hero-play" type="button" data-hero-play aria-label="Pause animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path data-ico d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><a href="#parts">See every part</a></span></p>
     </div>
   </div>
 
@@ -455,6 +464,48 @@
       hero.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
     });
   }
+
+  /* ---- Hero: exploded view. The video stacks colour over its alpha matte; WebGL puts them back together so the parts float over the name. ---- */
+  (() => {
+    const box = document.querySelector('.hero-cad'), cv = document.querySelector('[data-hero-canvas]'), btn = document.querySelector('[data-hero-play]');
+    if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return;
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){float y=v.y*.4985;vec3 c=texture2D(t,vec2(v.x,y)).rgb;float a=texture2D(t,vec2(v.x,y+.5)).g;a=clamp((a-.012)/.976,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a);}'));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1]));
+    const v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.src = 'assets/img/hero-explode.mp4?v=1';
+    let want = true, seen = true, raf = 0, last = -1;
+    const OPEN = [5.1, 9.4];                     // seconds during which the parts hang apart
+    const draw = () => {
+      raf = requestAnimationFrame(draw);
+      if (v.readyState < 2 || v.currentTime === last) return;
+      last = v.currentTime;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      box.classList.add('live');
+      box.classList.toggle('open', last > OPEN[0] && last < OPEN[1]);
+    };
+    const sync = () => {
+      const go = want && seen;
+      if (go) v.play().then(() => { btn.hidden = false; if (!raf) draw(); }).catch(() => {}); else { v.pause(); cancelAnimationFrame(raf); raf = 0; }
+      btn.setAttribute('aria-label', want ? 'Pause animation' : 'Play animation');
+      btn.querySelector('[data-ico]').setAttribute('d', want ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z');
+    };
+    btn.addEventListener('click', () => { want = !want; sync(); });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(document.querySelector('[data-hero]'));
+  })();
 
   /* ---- Video: plays while on screen; with reduced motion it waits for the viewer ---- */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
