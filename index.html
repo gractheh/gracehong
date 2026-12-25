@@ -535,6 +535,35 @@
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 }
 </script>
+<script>
+/* Visitor counter: anonymous milestones only. Active time (tab in view) and which sections stayed on screen for a second. */
+(() => {
+  const ref = new URLSearchParams(location.search).get('ref');
+  window.goatcounter = Object.assign(window.goatcounter || {}, ref ? { referrer: ref } : {});
+  const queue = [];
+  const send = (path, title) => { queue.push({ path, title, event: true }); flush(); };
+  const flush = () => { if (window.goatcounter.count) while (queue.length) window.goatcounter.count(queue.shift()); };
+
+  const marks = [[10, 'time-010s', 'Stayed 10 seconds'], [30, 'time-030s', 'Stayed 30 seconds'], [60, 'time-060s', 'Stayed 1 minute'], [180, 'time-180s', 'Stayed 3 minutes']];
+  const parts = [['#pedalbox', 'saw-1-pedalbox', 'Saw Pedalbox'], ['#pushbar', 'saw-2-pushbar', 'Saw Push-bar'], ['#research', 'saw-3-research', 'Saw Research'], ['#leadership', 'saw-4-leadership', 'Saw Leadership'], ['footer', 'saw-5-end', 'Reached the end']]
+    .map(([q, p, t]) => ({ el: document.querySelector(q), p, t, n: 0 })).filter(x => x.el);
+  let active = 0;
+  const timer = setInterval(() => {
+    flush();
+    if (document.hidden) return;
+    active++;
+    while (marks.length && active >= marks[0][0]) { const m = marks.shift(); send(m[1], m[2]); }
+    const mid = innerHeight * .6;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const x = parts[i], r = x.el.getBoundingClientRect();
+      const seen = x.p === 'saw-5-end' ? r.top < innerHeight * .8 : r.top < mid && r.bottom > innerHeight * .2;
+      x.n = seen ? x.n + 1 : 0;
+      if (x.n >= 2) { send(x.p, x.t); parts.splice(i, 1); }
+    }
+    if (!marks.length && !parts.length && !queue.length) clearInterval(timer);
+  }, 1000);
+})();
+</script>
 <script data-goatcounter="https://gracehong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
