@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -168,13 +168,15 @@
     <div class="strip">
       <h3>Analysis</h3>
       <p>Pedals modeled in ANSYS static structural.</p>
-      <div class="arm-test">
+      <p class="sub-h">Brake pedal, cylindrical supports at the pivot and balance bar bores</p>
+      <div class="row r-brake">
         <figure><button class="zoom panel" type="button" data-zoom><img src="assets/img/cad-brake-arm.webp" alt="Trussed brake pedal arm CAD" width="155" height="761" loading="lazy"></button><figcaption>Trussed arm, 91.38 g</figcaption></figure>
-        <div>
-          <p class="sub-h">Brake pedal load test, 1800 N</p>
-          <p>Pivot fixed in a vice, with the load applied between the pedal face bolt holes. Deformation measured with a camera and PIVlab image tracking in MATLAB.</p>
-        </div>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-von-mises.jpg" alt="Brake pedal von Mises stress plot, 153 MPa max" width="414" height="623" loading="lazy"></button><figcaption>Von Mises stress</figcaption></figure>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-deformation.jpg" alt="Brake pedal total deformation plot, 0.085 mm max" width="410" height="617" loading="lazy"></button><figcaption>Total deformation</figcaption></figure>
+        <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-brake-fos.jpg" alt="Brake pedal factor of safety plot, 3.23 min" width="402" height="617" loading="lazy"></button><figcaption>Factor of safety</figcaption></figure>
       </div>
+      <p class="sub-h">Brake pedal load test, 1800 N</p>
+      <p>Pivot fixed in a vise, with the load applied between the pedal face bolt holes. Deformation measured with a camera and PIVlab image tracking in MATLAB.</p>
       <p class="sub-h">Throttle pedal, earlier version, 1250 N: min. FOS 1.41, 2.56 mm max deflection</p>
       <div class="row r-fea">
         <figure><button class="zoom white" type="button" data-zoom><img src="assets/img/fea-von-mises.jpg" alt="Throttle von Mises stress plot" width="791" height="613" loading="lazy"></button><figcaption>Von Mises stress</figcaption></figure>

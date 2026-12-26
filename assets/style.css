@@ -298,12 +298,10 @@ h3 { margin: 0; font-size: 15px; font-weight: 700; }
 .r-fea img { aspect-ratio: auto; }
 .r-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .strip > p.sub-h { margin-top: 22px; color: var(--text); font-size: 14px; font-weight: 600; }
-.arm-test { display: grid; grid-template-columns: clamp(110px, 18vw, 200px) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 14px; }
-.arm-test figure { margin: 0; }
-.arm-test img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; padding: 6% 18%; }
-.arm-test figcaption { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
-.arm-test p { margin: 0 0 6px; color: var(--muted); font-size: 15px; max-width: 60ch; }
-.arm-test .sub-h { color: var(--text); font-size: 14px; font-weight: 600; }
+.r-brake { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.r-brake .white { background: #fff; }
+.r-brake img { aspect-ratio: 2 / 3; object-fit: contain; }
+.r-brake .zoom.panel img { padding: 6% 18%; }
 .r-4 .span2 { grid-column: span 2; }
 .r-4 .span2 img { aspect-ratio: 8 / 3; object-fit: contain; }
 .r-4 .white { background: #fff; }
@@ -378,6 +376,7 @@ h3 { margin: 0; font-size: 15px; font-weight: 700; }
   .rev { grid-template-columns: 1fr; }
   .rev-view { min-height: 0; }
   .r-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-brake { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .r-build { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .r-build .b-wide { grid-column: 1 / -1; }
   .r-build .b-wide img { aspect-ratio: 4 / 3; }
